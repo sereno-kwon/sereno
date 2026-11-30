@@ -16,7 +16,7 @@ The moment my pedal sense, used to regenerative braking, returned to an accelera
 
 Writing is analog, too. Because it carries the context of concreteness. Choosing a single word, building sentences and linking them, looking deep into the unconscious inside me along the way. A conversation with Ai through prompts skips this process. Just like one-pedal driving.
 
-Ironically, the reason I love motorcycles is that they are dangerous. How often in our lives are we exposed to danger? City life, at times, makes the concreteness of the wild disappear inside a fence of safety. When I work the throttle with sensitivity on a motorcycle, leave the city and go one step closer to nature, I feel a 'freedom' that is strangely profound.
+Ironically, the reason I love motorcycles is that they are dangerous. How often in life are we exposed to danger? City life, at times, makes the concreteness of the wild disappear inside a fence of safety. When I work the throttle with sensitivity on a motorcycle, leave the city and go one step closer to nature, I feel a 'freedom' that is strangely profound.
 
 Wildness is an essence that is truly hard to awaken within the context of the digital and Ai.
 
