@@ -1,5 +1,5 @@
 ---
-title: Aiとテスラ、そして自動運転
+title: 具体性と野生
 slug: ai-tesla
 summary: テスラ・モデルYとゴルフGTIのあいだで、あらためて感じた具体性。デジタルが速くなるほど、私たちには具体性と野生の庭が必要です。
 translated: auto

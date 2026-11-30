@@ -1,5 +1,5 @@
 ---
-title: Ai, Tesla, and Autonomous Driving
+title: Concreteness and Wildness
 slug: ai-tesla
 summary: The concreteness I felt again between a Tesla Model Y and a Golf GTI. The faster the digital world arrives, the more we need a garden of concreteness and wildness.
 translated: auto
