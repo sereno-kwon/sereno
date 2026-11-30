@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ai와 테슬라 그리고 자율주행 · SERENO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+  /* S-Core Dream (에스코어 드림): 3 Light / 4 Regular / 5 Medium */
+  @font-face { font-family: "S-CoreDream"; font-weight: 300; font-display: swap; src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-3Light.woff") format("woff"); }
+  @font-face { font-family: "S-CoreDream"; font-weight: 400; font-display: swap; src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-4Regular.woff") format("woff"); }
+  @font-face { font-family: "S-CoreDream"; font-weight: 500; font-display: swap; src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-5Medium.woff") format("woff"); }
+
+  /* Layout: one quiet left-aligned column, 620px wide, sections separated by air rather than rules.
+     The only bold move is the wordmark: a large light Cormorant "SERENO" set tight against a tiny mono eyebrow. */
+  :root {
+    --bg: #f6f6f4;
+    --fg: #1c1d21;
+    --muted: #6d6f78;
+    --line: #dcdcd8;
+    --accent: #8b2635;
+    --hl: #f1e2b3;
+    --display: "Cormorant Garamond", "Noto Serif KR", Georgia, serif;
+    --body: "S-CoreDream", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+    --mono: "S-CoreDream", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141518; --fg: #e6e5e0; --muted: #8e9099; --line: #2b2c31; --accent: #d26a78; --hl: #4a3c17; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141518; --fg: #e6e5e0; --muted: #8e9099; --line: #2b2c31; --accent: #d26a78; --hl: #4a3c17; color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--body);
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+    padding-inline: 20px;
+    padding-block: 0;
+  }
+  a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); transition: border-color .2s; }
+  a:hover, a:focus-visible { border-color: var(--accent); outline: none; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-color: transparent; }
+
+  .wrap { max-width: 620px; margin: 0 auto; }
+
+  header {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+    padding-block: 18px 12px;
+    background: var(--bg);
+    border-bottom: 1px solid transparent;
+    transition: border-color .25s;
+  }
+  header.scrolled { border-bottom-color: var(--line); }
+  @media (min-width: 700px) {
+    header { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 24px; row-gap: 2px; align-items: baseline; }
+    .mark { grid-column: 1; grid-row: 1; }
+    nav { grid-column: 2; grid-row: 1; justify-self: end; max-width: 100%; }
+    .lang { grid-column: 1; grid-row: 2; }
+  }
+  .mark { font-family: var(--display); font-size: 20px; letter-spacing: .08em; color: var(--fg); border: 0; flex: none; }
+  nav { position: relative; display: flex; gap: 16px; min-width: 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  nav::-webkit-scrollbar { display: none; }
+  @media (max-width: 699px) { nav { -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); padding-inline: 4px; } }
+  nav a {
+    font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border: 0; white-space: nowrap;
+    padding-bottom: 6px; position: relative; transition: color .2s;
+  }
+  nav a::after {
+    content: ""; position: absolute; left: 0; bottom: 0; width: 18px; height: 1px;
+    background: var(--fg); transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+  }
+  nav a:hover { color: var(--fg); }
+  nav a.active { color: var(--fg); }
+  nav a.active::after { transform: scaleX(1); }
+    .lang { display: flex; align-items: baseline; gap: 8px; flex: none; }
+  .lang .sep { font-size: 11px; color: var(--muted); opacity: .5; padding-bottom: 6px; }
+  .lang a { border: 0; font-family: var(--body); font-weight: 300; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-bottom: 6px; }
+  .lang a.active { color: var(--fg); }
+  .lang a.missing { opacity: .4; }
+  .lang a:hover { color: var(--fg); }
+  @media (max-width: 480px) {
+    body { font-size: 15px; }
+    header { padding-block: 14px 10px; }
+    nav { gap: 16px; }
+    .auto-note { font-size: 12px; color: var(--muted); letter-spacing: .02em; margin: 0 0 24px; }
+    .hero { padding-block: 56px 48px; }
+    section { padding-block: 0 56px; }
+  }
+
+  .hero { padding-block: 92px 72px; }
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; color: var(--muted); margin: 0 0 6px; }
+  h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(44px, 9vw, 68px);
+    line-height: .95;
+    letter-spacing: -.01em;
+    margin: 0 0 10px;
+    text-wrap: balance;
+  }
+  .tagline { font-size: 14px; letter-spacing: .12em; color: var(--muted); margin: 0 0 30px; }
+  .lede { font-size: 18px; max-width: 40ch; margin: 0; }
+
+  section { padding-block: 0 72px; }
+  h2 {
+    font-family: var(--mono); font-weight: 400; font-size: 12px; letter-spacing: .14em;
+    color: var(--muted); text-transform: uppercase; margin: 0 0 22px;
+  }
+  h2::after { content: ""; display: block; width: 28px; height: 1px; background: var(--fg); opacity: .55; margin-top: 12px; }
+  p { margin: 0 0 1.2em; max-width: 62ch; }
+  p:last-child { margin-bottom: 0; }
+  em { font-style: normal; font-weight: 400; }
+  mark { background: linear-gradient(transparent 45%, var(--hl) 45%, var(--hl) 92%, transparent 92%); color: inherit; font-weight: 400; padding-inline: 2px; }
+
+  .channels { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .channels li {
+    display: grid; grid-template-columns: 9.5em 1fr; gap: 16px;
+    padding-block: 14px; border-bottom: 1px solid var(--line);
+  }
+  .channels b { font-weight: 400; }
+  .channels b a { border-bottom: 1px solid var(--line); }
+  .channels b a:hover { color: var(--accent); border-color: var(--accent); }
+  .channels span { color: var(--muted); min-width: 0; }
+  @media (max-width: 440px) { .channels li { grid-template-columns: 1fr; gap: 2px; } }
+
+
+  .plain { list-style: none; margin: 0; padding: 0; }
+  .plain li { padding-block: 4px; }
+  .plain .note { color: var(--muted); }
+
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .gallery figure { margin: 0; min-width: 0; }
+  .gallery a { border: 0; display: block; }
+  .gallery img { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; background: var(--line); }
+  .gallery figcaption { font-size: 12px; color: var(--muted); margin-top: 8px; letter-spacing: .02em; }
+  @media (max-width: 440px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+
+  .posts { list-style: none; margin: 0; padding: 0; }
+  .posts li {
+    display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: baseline;
+    padding-block: 12px; border-bottom: 1px solid var(--line);
+  }
+  .posts li:first-child { border-top: 1px solid var(--line); }
+  .posts a { border: 0; font-weight: 400; min-width: 0; }
+  .posts a:hover { color: var(--accent); }
+  .posts time { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sample { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 12px; letter-spacing: .04em; }
+
+  .contact { font-family: var(--mono); font-size: 14px; list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .contact span { color: var(--muted); display: inline-block; width: 7em; }
+  .contact a { border: 0; }
+  .contact a:hover { color: var(--accent); }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding-block: 24px 48px;
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero { animation: rise .7s ease-out both; }
+    @keyframes rise { from { opacity: .001; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  }
+</style>
+</head>
+<body>
+<style>
+  .post { padding-block: 56px 72px; }
+  .post .eyebrow { margin-bottom: 14px; }
+  .post h1 { font-family: var(--body); font-weight: 400; font-size: 30px; line-height: 1.35; letter-spacing: -.01em; margin: 0 0 10px; }
+  .post .summary { color: var(--muted); margin: 0 0 40px; }
+  .post .body p { max-width: 62ch; }
+  .post .body h2 { font-family: var(--body); font-size: 17px; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--fg); margin: 40px 0 12px; }
+  .post .body h2::after { display: none; }
+  .post .body img { display: block; max-width: 100%; height: auto; margin: 28px 0; }
+  .post .body blockquote { margin: 24px 0; padding-left: 16px; border-left: 1px solid var(--line); color: var(--muted); }
+  .post .body ul, .post .body ol { padding-left: 1.2em; }
+  .post .body a { border-bottom: 1px solid var(--line); }
+  .pager { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); padding-top: 20px; font-size: 14px; }
+  .pager a { border: 0; color: var(--muted); } .pager a:hover { color: var(--fg); }
+</style>
+
+<div class="wrap">
+  <header>
+    <a class="mark" href="../index.html">SERENO</a>
+    <nav><a href="../index.html#writing">Writing</a></nav>
+    <div class="lang" role="group" aria-label="Language"><a href="ai-tesla.html" class="active">KO</a><span class="sep">/</span><a href="en/ai-tesla.html" class="">EN</a><span class="sep">/</span><a href="ja/ai-tesla.html" class="">JA</a></div>
+  </header>
+  <article class="post">
+    <p class="eyebrow">2026.11.30</p>
+    <h1>Ai와 테슬라 그리고 자율주행</h1>
+    <p class="summary">테슬라 모델 Y와 골프 GTI 사이에서 다시 느낀 구체성. 디지털이 빨라질수록 우리에겐 구체성과 야생성의 정원이 필요합니다.</p>
+    <div class="body">
+<p>판타지 속의 이야기처럼 생각했던 미래의 모습이 생각보다 빠르게 현실과 일상 속으로 다가왔습니다. 개인 사업을 하다 보니, 어쩔 수 없이 저도 프롬프트를 사용하는 비중이 많아졌습니다. 자연스럽게 이렇게 글을 쓰는 비중도 줄게 되었고요. 덩달아서, 일과 사업을 실제로 구축하는 과정 속에서 내가 만들고 있는 것이 정말 '가치' 있는 것인가에 대한 질문이 들더군요. 너무나 마법처럼 손쉽게 상상하던 것들이 바로 만들어지니까요.</p>
+<p>이번 제주 여행에서 처음으로 테슬라 모델 Y를 운전했습니다.</p>
+<p>처음에는 이질감이 들던 원페달 드라이빙도, 들리지 않는 엔진 소리도, 회생제동과 변속이 없는 리니어한 주행감각도 금방 익숙해지고 자연스러워졌습니다. 스마트폰처럼 느껴지는 실내 인테리어는 어색하기보다, '운전'을 전제로 하지 않는 가장 효율적인 구성이라는 생각이 들었습니다. 이미 텍사스에서 잘 안착된 사이버캡처럼, 더 간결해질 일만 남았겠죠.</p>
+<p>돌아오는 길에, 폭스바겐 골프 GTI를 다시 타는데 처음에는 얼마나 어색했는지 모릅니다.</p>
+<p>회생제동에 익숙한 페달감각이 다시 액셀과 브레이크로 돌아온 순간, 저도 모르게 미소가 지어지더군요. 엔진의 고동감과 배기사운드 그리고 DSG의 섬세한 변속감각이 더 구체적으로 느껴졌습니다. 구체적으로 느껴졌다는 것. 그것이 참 신기했습니다. 구체성이라는 것. 이것이 아날로그의 본질이구나.</p>
+<p>글을 쓰는 것도 아날로그입니다. 구체성이라는 맥락이 있기 때문이죠. 단어 하나 선택하는 것, 문장을 구성하고 이어가는 것, 그 과정에서 내 안에 있는 무의식을 깊게 들여다보는 것. 프롬프트를 통한 Ai와의 대화는 이 과정을 생략합니다. 마치 원페달 드라이빙처럼요.</p>
+<p>모터사이클을 좋아하는 이유는 아이러니하게도 위험하기 때문입니다. 우리 삶에서 얼마나 자주 위험에 노출되어 있나요. 도시의 삶은 때론 안전의 울타리 속에서 야생의 구체성을 사라지게 만듭니다. 모터사이클 위에서 민감하게 스로틀을 조작하고, 도시를 벗어나 자연에 한 걸음 가깝게 갈 때 정말 신기하리만큼 '해방감'을 느낍니다.</p>
+<p>야생성은 절대 디지털과 Ai의 맥락 속에서는 깨우치기 힘든 에센스입니다.</p>
+<p>자전거는 이 구체성과 야생성을 동시에 갖고 있습니다. 속도를 스스로 설계하고, 기계를 스스로 만들고, 그것이 몸과 심장으로까지 이어져 있죠. 아직도 저는 알프스 정상에 올라 끝없이 펼쳐진 산맥의 바다를 본 것이 잊히질 않습니다. 정복했다는 마음보다는 도달했다는 안도와 해방감이 마음속 깊이 자리 잡았죠.</p>
+<p>더욱 빠르게 디지털 세상이 다가올 것 같습니다.<br />
+우리에겐 정원이 필요합니다.<br />
+구체성과 야생성의 정원이.</p>
+    </div>
+  </article>
+  <nav class="pager">
+    <span><a href="bonte-kusama.html">← 점은 쌓이고, 합의는 뒤따른다</a></span>
+    <span></span>
+  </nav>
+  <footer>
+    <span>© 2026 Sereno</span>
+    <span>Seoul, KR</span>
+  </footer>
+</div>
+<script>
+  // 언어 링크를 누르면 홈에서도 같은 언어가 유지되도록 저장
+  document.querySelectorAll('.lang a').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('sereno-lang', a.textContent.toLowerCase()); } catch (e) {} }));
+</script>
+</body>
+</html>
