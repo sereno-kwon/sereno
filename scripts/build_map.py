@@ -5,6 +5,8 @@ Source
   map/data.json   exported from the Notion databases Industries / Companies by the sync task
                   { industries: [{slug, parent, order, name:{ko,en,ja}, desc?:{...}}],
                     companies:  [{slug, industry, order, status, ticker, url, name:{...}, tagline?:{...}, reason?:{...}, posts:[slug]}] }
+                  industry is one slug, or a list of slugs when a company sits on several branches (the first is its home,
+                  used for the breadcrumb on its page)
   writing/index.json  (built by build_writing.py) for post titles and dates
 
 Outputs
@@ -51,8 +53,11 @@ comps = {c['slug']: dict(c, kind='company', children=[]) for c in data['companie
 roots = []
 for i in inds.values():
     (inds[i['parent']]['children'] if i.get('parent') in inds else roots).append(i)
+def industries_of(c):
+    v = c.get('industry')
+    return [s for s in (v if isinstance(v, list) else [v]) if s in inds]
 for c in comps.values():
-    if c['industry'] in inds: inds[c['industry']]['children'].append(c)
+    for s in industries_of(c): inds[s]['children'].append(dict(c, children=[]))  # one node per branch
 def sort_children(n):
     n['children'].sort(key=lambda x: (x['kind'] == 'company', x.get('order') or 999, x['slug']))
     for ch in n['children']: sort_children(ch)
@@ -60,7 +65,8 @@ tree = {'kind': 'root', 'slug': '', 'children': roots}
 sort_children(tree)
 
 def path_of(c):
-    out_, p = [], inds.get(c['industry'])
+    home = industries_of(c)
+    out_, p = [], inds.get(home[0]) if home else None
     while p: out_.insert(0, p); p = inds.get(p.get('parent'))
     return out_
 

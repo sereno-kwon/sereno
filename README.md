@@ -41,10 +41,13 @@
 관심 산업을 마인드맵으로 그리고, 가지 끝의 회사를 Writing 글과 잇는 섹션입니다. 데이터는 노션의 세 데이터베이스에서 옵니다.
 - **Industries**: 산업 트리. "상위 산업"을 비우면 최상위 가지, 채우면 그 아래 가지가 됩니다. "표시" 체크를 풀면 홈페이지에 나오지 않습니다.
 - **Companies**: 회사. "산업" 릴레이션으로 어느 가지 끝에 매달릴지 정합니다. 상태가 "졸업"이면 홈페이지에 나오지 않습니다.
+  "산업"에 여러 산업을 걸면 그 가지마다 회사가 나옵니다. 이때 `map/data.json`의 `industry`는 릴레이션 순서대로 슬러그 목록(예: `["automotive", "humanoids"]`)으로 쓰고, 첫 번째가 회사 페이지 상단 경로에 쓰이는 대표 가지입니다. 숨긴 산업은 목록에서 뺍니다.
 - **Writing**의 "관련 회사" 릴레이션: 글에 회사를 걸어두면 그 회사 페이지에 글이 모입니다.
 
 동기화 예약 작업이 세 DB를 읽어 `map/data.json`을 만들고(산업 `industries[]`, 회사 `companies[]`, 회사의 `posts[]`에 글 슬러그), `scripts/build_map.py`가 다음을 생성합니다.
 - `map/index.html`, `map/en/index.html`, `map/ja/index.html`: 마인드맵(SVG)과 목록
 - `map/<슬러그>.html`, `map/en/…`, `map/ja/…`: 회사 페이지 (한 줄 소개, 관심 이유, 티커, 홈페이지, 관련 글)
+
+회사 페이지 위의 도식은 `map/figures/<슬러그>.<언어>.html`에 손으로 둡니다(동기화가 건드리지 않음). 팔란티어는 `scripts/build_palantir_figure.py`, 테슬라·현대자동차는 `scripts/build_auto_figures.py`로 만듭니다.
 
 페이지 스타일은 `scripts/post_template.html`의 머리 부분을 그대로 가져다 쓰므로 Writing과 같이 움직입니다. 이름·설명·소개·이유의 EN/JA는 노션에 적은 값을 쓰고, 비우면 동기화 때 자동 번역합니다. `map/data.json` 외의 `map/` 파일은 자동 생성됩니다.

@@ -86,18 +86,18 @@
       }
     },
     {
-      "slug": "digital-assets",
+      "slug": "automotive",
       "parent": null,
       "order": 5,
       "name": {
-        "ko": "디지털 자산",
-        "en": "Digital Assets",
-        "ja": "デジタル資産"
+        "ko": "자동차",
+        "en": "Automotive",
+        "ja": "自動車"
       },
       "desc": {
-        "ko": "비트코인과 매크로 변수",
-        "en": "Bitcoin and the macro variables around it",
-        "ja": "ビットコインとマクロ変数"
+        "ko": "전동화와 자율주행, 차가 소프트웨어 제품이 되는 구간",
+        "en": "Electrification and autonomy, as the car becomes a software product",
+        "ja": "電動化と自動運転、車がソフトウェア製品になる区間"
       }
     },
     {
@@ -935,7 +935,10 @@
     },
     {
       "slug": "tesla",
-      "industry": "humanoids",
+      "industry": [
+        "automotive",
+        "humanoids"
+      ],
       "order": 1,
       "status": "관심",
       "ticker": "TSLA",
@@ -992,7 +995,10 @@
     },
     {
       "slug": "hyundai-motor",
-      "industry": "humanoids",
+      "industry": [
+        "automotive",
+        "humanoids"
+      ],
       "order": 4,
       "status": "관심",
       "ticker": "005380",
