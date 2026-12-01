@@ -61,21 +61,6 @@
       }
     },
     {
-      "slug": "holding-companies",
-      "parent": null,
-      "order": 3,
-      "name": {
-        "ko": "지주회사",
-        "en": "Holding Companies",
-        "ja": "持株会社"
-      },
-      "desc": {
-        "ko": "NAV 할인율로 보는 회사들",
-        "en": "Read through the NAV discount",
-        "ja": "NAVディスカウントで見る会社"
-      }
-    },
-    {
       "slug": "power-energy",
       "parent": null,
       "order": 4,
@@ -352,20 +337,6 @@
         "ja": "パランティア"
       },
       "url": "https://www.palantir.com",
-      "posts": []
-    },
-    {
-      "slug": "sk-square",
-      "industry": "holding-companies",
-      "order": 1,
-      "status": "관심",
-      "ticker": "402340",
-      "name": {
-        "ko": "SK스퀘어",
-        "en": "SK Square",
-        "ja": "SKスクエア"
-      },
-      "url": "https://www.sksquare.com",
       "posts": []
     },
     {
