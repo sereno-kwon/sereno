@@ -201,6 +201,8 @@ def render(all_items):
     stalls = [('gti', 'Golf GTI'), ('s1000rr', 'S 1000 RR'),
               ('tmax', 'T-MAX 560'), ('monkey', 'Monkey 125')]
     names = [by_slug.get(slug, fallback) for slug, fallback in stalls]
+    hung = [('moulton', 'Moulton'), ('tsubasa', 'Tsubasa')]
+    bike_names = [by_slug.get(slug, fallback) for slug, fallback in hung]
 
     title = 'Garage'
     desc = '세레노가 타는 것들.'
@@ -220,7 +222,7 @@ def render(all_items):
 
   <div class="garage-wrap">
     <button type="button" class="garage-btn" aria-expanded="false" aria-controls="garage-door">
-      {garage_svg(names)}
+      {garage_svg(names, bike_names)}
     </button>
     <p class="garage-hint" aria-live="polite">눌러서 열기</p>
   </div>
