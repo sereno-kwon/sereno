@@ -23,6 +23,17 @@ EAVE, APEX = 150, 36
 WALL_X0, WALL_X1 = 50, 950
 
 
+# Real dimensions, so the four stand in true relation to one another.
+# One drawing unit = 1/18 of a metre (the Golf is 238 units for its 4,289 mm).
+#
+#   Golf GTI Mk8.5   4,289 x 1,472 mm, wheelbase 2,631, 235/35 R19 (647 mm o.d.)
+#   BMW S 1000 RR    2,073 x 1,205 mm, wheelbase 1,457, seat 824, 120/70-17 + 190/55-17
+#   Yamaha T-MAX 560 2,195 x 1,415 mm, wheelbase 1,575, seat 800, 120/70-15 + 160/60-15
+#   Honda Monkey 125 1,710 x 1,030 mm, wheelbase 1,145, seat 775, 120/80-12 + 130/80-12
+#
+# Shapes are drawn here rather than traced off the makers' own drawings; the numbers
+# above fix the proportions, the line work is this file's.
+
 # ---------------------------------------------------------------- wheels
 def wheel(cx, cy, r, spokes=5, disc=0.0, hub=0.17, phase=0.0, sw='1.6'):
     """Tyre, rim, hub, spokes and an optional brake disc."""
@@ -41,45 +52,42 @@ def wheel(cx, cy, r, spokes=5, disc=0.0, hub=0.17, phase=0.0, sw='1.6'):
 
 
 def car():
-    """Three-door hatchback, nose left. 238 long, 83 tall."""
-    r, fw, rw, sill = 18, 52, 196, -18
-    arch = lambda cx: f'L {cx + 26} {sill} C {cx + 26} -58 {cx - 26} -58 {cx - 26} {sill} '
+    """Golf GTI Mk8.5. 238 long, 82 tall, wheelbase 146, 19-inch wheels."""
+    r, fw, rw, sill = 18, 49, 195, -18
+    arch = lambda cx: f'L {cx + 23} {sill} C {cx + 23} -56 {cx - 23} -56 {cx - 23} {sill} '
     o = [
-        # body
-        f'<path d="M 5 {sill} L 4 -38 C 10 -47 34 -52 76 -55 '
-        f'C 90 -71 108 -82 132 -83 L 190 -83 '
-        f'C 209 -81 221 -70 230 -52 C 235 -43 238 -35 238 -27 L 237 {sill} '
-        + arch(rw) + arch(fw) + 'Z" '
-        f'stroke="{FG}" stroke-width="1.7"/>',
-        # glasshouse, quarter light, pillars
-        f'<path d="M 88 -53 C 99 -69 113 -78 134 -79 L 186 -79 '
-        f'C 202 -78 212 -68 220 -54 Z" stroke="{LINE}" stroke-width="1.2"/>',
-        f'<path d="M 93 -56 C 103 -70 116 -76 135 -77 L 184 -77 '
-        f'C 199 -76 208 -67 215 -56" stroke="{LINE}" stroke-width="0.7" stroke-opacity=".75"/>',
-        f'<path d="M 148 -78 L 148 -54" stroke="{FG}" stroke-width="1.3"/>',
-        f'<path d="M 196 -79 L 199 -55" stroke="{LINE}" stroke-width="1"/>',
-        # shut lines and handle
-        f'<path d="M 148 -54 L 149 -24" stroke="{LINE}" stroke-width="1.1"/>',
-        f'<path d="M 124 -45 L 141 -45" stroke="{FG}" stroke-width="1.9"/>',
-        # shoulder crease and sill
-        f'<path d="M 32 -44 C 90 -47 160 -48 226 -45" stroke="{LINE}" stroke-width="0.8"/>',
-        f'<path d="M 74 -22 L 174 -22" stroke="{LINE}" stroke-width="1"/>',
-        # mirror
-        f'<path d="M 93 -55 L 84 -58 L 83 -53 L 91 -52" stroke="{FG}" stroke-width="1.2"/>',
-        # bonnet shut line, grille, wiper
-        f'<path d="M 12 -42 C 28 -49 52 -53 76 -55" stroke="{LINE}" stroke-width="0.8"/>',
-        f'<path d="M 6 -36 L 22 -39 M 6 -33 L 20 -36" stroke="{LINE}" stroke-width="0.8"/>',
-        f'<path d="M 82 -57 L 100 -62" stroke="{LINE}" stroke-width="0.9"/>',
-        # roof spoiler lip and fuel flap
-        f'<path d="M 190 -83 C 200 -83 206 -80 210 -75" stroke="{FG}" stroke-width="1.3"/>',
-        f'<circle cx="214" cy="-40" r="5" stroke="{LINE}" stroke-width="0.8"/>',
-        # bumpers and twin tips
-        f'<path d="M 4 -30 C 14 -33 22 -34 30 -34" stroke="{LINE}" stroke-width="0.9"/>',
-        f'<path d="M 237 -26 C 229 -27 222 -28 214 -28" stroke="{LINE}" stroke-width="0.9"/>',
-        f'<path d="M 214 -19 L 224 -19 M 227 -19 L 236 -19" stroke="{FG}" stroke-width="2"/>',
+        # body: valence, bumper, bonnet, screen, roof, hatch, rear bumper
+        f'<path d="M 11 -15 C 4 -19 2 -25 3 -32 '
+        f'C 5 -42 10 -49 20 -51 C 40 -54 60 -56 78 -57 '
+        f'C 92 -71 104 -80 122 -82 L 190 -82 '
+        f'C 205 -81 213 -76 219 -68 C 227 -57 232 -46 234 -36 '
+        f'C 235 -27 233 -20 227 -15 L 220 {sill} '
+        + arch(rw) + arch(fw) + f'L 11 {sill} Z" stroke="{FG}" stroke-width="1.7"/>',
+        # glasshouse: screen, side glass, quarter light
+        f'<path d="M 84 -57 C 96 -70 106 -77 123 -79 L 185 -79 '
+        f'C 198 -78 206 -73 212 -65 Z" stroke="{LINE}" stroke-width="1.2"/>',
+        f'<path d="M 89 -58 C 99 -70 109 -75 124 -77 L 183 -77 '
+        f'C 195 -76 202 -71 207 -65" stroke="{LINE}" stroke-width="0.7" stroke-opacity=".7"/>',
+        f'<path d="M 146 -78 L 146 -57" stroke="{FG}" stroke-width="1.3"/>',
+        f'<path d="M 188 -79 L 192 -60" stroke="{LINE}" stroke-width="1"/>',
+        # door shut line, handle, mirror
+        f'<path d="M 146 -57 L 147 -22" stroke="{LINE}" stroke-width="1.1"/>',
+        f'<path d="M 122 -47 L 139 -47" stroke="{FG}" stroke-width="1.9"/>',
+        f'<path d="M 88 -58 L 79 -61 L 78 -56 L 86 -55" stroke="{FG}" stroke-width="1.2"/>',
+        # bonnet shut, shoulder crease, rocker, wheel-arch lips
+        f'<path d="M 14 -47 C 34 -51 56 -54 78 -56" stroke="{LINE}" stroke-width="0.8"/>',
+        f'<path d="M 26 -45 C 90 -48 160 -49 226 -46" stroke="{LINE}" stroke-width="0.8"/>',
+        f'<path d="M 72 -22 L 172 -22" stroke="{LINE}" stroke-width="1"/>',
+        # grille slats, wiper, spoiler lip, fuel flap
+        f'<path d="M 5 -36 L 20 -39 M 5 -33 L 18 -36" stroke="{LINE}" stroke-width="0.8"/>',
+        f'<path d="M 80 -59 L 98 -64" stroke="{LINE}" stroke-width="0.9"/>',
+        f'<path d="M 190 -82 C 200 -82 207 -79 212 -74" stroke="{FG}" stroke-width="1.3"/>',
+        f'<circle cx="212" cy="-40" r="5" stroke="{LINE}" stroke-width="0.8"/>',
+        # twin tailpipes
+        f'<path d="M 204 -17 L 212 -17 M 216 -17 L 224 -17" stroke="{FG}" stroke-width="2"/>',
         # lamps
-        f'<path d="M 7 -42 L 27 -45" stroke="{ACCENT}" stroke-width="2.6"/>',
-        f'<path d="M 235 -34 L 222 -36" stroke="{ACCENT}" stroke-width="2.6"/>',
+        f'<path d="M 6 -44 L 26 -47" stroke="{ACCENT}" stroke-width="2.6"/>',
+        f'<path d="M 232 -33 L 219 -35" stroke="{ACCENT}" stroke-width="2.6"/>',
     ]
     for cx in (fw, rw):
         o += wheel(cx, sill, r, spokes=5, disc=0.5, hub=0.2, phase=0.3)
@@ -87,121 +95,129 @@ def car():
 
 
 def sportbike():
-    """Faired sportbike, nose left. 120 long, 68 tall."""
-    r, fw, rw = 18, 20, 102
+    """BMW S 1000 RR. 115 long, 67 tall, wheelbase 81, seat 46."""
+    fr, rr, fw, rw = 17, 18, 17, 98
     o = [
-        # bodywork
-        f'<path d="M 36 -38 L 26 -34 L 24 -52 L 34 -66 L 48 -68 L 52 -58 L 72 -56 L 78 -54 '
-        f'L 92 -56 L 112 -50 L 106 -43 L 76 -42 L 70 -30 L 46 -30 Z" '
-        f'stroke="{FG}" stroke-width="1.9"/>',
-        f'<path d="M 78 -54 L 76 -42 M 52 -58 L 50 -45" stroke="{LINE}" stroke-width="1.1"/>',
-        # screen, headlight, winglet, fairing vent
-        f'<path d="M 34 -66 L 40 -74 L 52 -72 L 48 -68" stroke="{LINE}" stroke-width="1.1"/>',
-        f'<path d="M 26 -54 L 36 -58" stroke="{ACCENT}" stroke-width="2.4"/>',
-        f'<path d="M 27 -44 L 35 -44 L 33 -39 L 26 -39" stroke="{LINE}" '
+        # upper fairing, screen, tank, seat, tail: one running line
+        f'<path d="M 6 -40 C 6 -52 12 -60 22 -63 L 34 -66 '
+        f'C 40 -62 44 -58 50 -57 L 66 -56 C 72 -55 76 -52 80 -49 '
+        f'L 94 -50 C 106 -50 113 -48 115 -45 '
+        f'L 106 -41 L 82 -41 L 72 -40 '
+        f'C 68 -31 61 -25 51 -24 L 24 -25 '
+        f'C 13 -27 6 -32 6 -40 Z" stroke="{FG}" stroke-width="1.8"/>',
+        f'<path d="M 18 -56 C 16 -44 18 -34 24 -28" stroke="{LINE}" stroke-width="1"/>',
+        f'<path d="M 30 -50 L 40 -48 L 38 -40 L 28 -41" stroke="{LINE}" '
         f'stroke-width="0.8" stroke-opacity=".8"/>',
-        # mirror and clip-ons
-        f'<path d="M 40 -58 L 54 -62 M 44 -60 L 50 -69 L 57 -68" stroke="{FG}" stroke-width="1.3"/>',
-        # fork, triple clamp, caliper
-        f'<path d="M 38 -50 L {fw + 3} {-r - 2} M 32 -47 L {fw - 3} {-r - 1}" '
+        # screen and tank seam
+        f'<path d="M 22 -63 C 24 -70 32 -73 40 -71 L 34 -66" stroke="{LINE}" stroke-width="1.1"/>',
+        f'<path d="M 50 -57 L 50 -44 M 80 -49 L 80 -41" stroke="{LINE}" stroke-width="1"/>',
+        # clip-ons, mirror, triple clamp
+        f'<path d="M 34 -60 L 46 -63 M 36 -62 L 42 -70 L 50 -69" stroke="{FG}" stroke-width="1.3"/>',
+        f'<path d="M 22 -58 L 32 -61 M 23 -52 L 32 -55" stroke="{FG}" stroke-width="1.2"/>',
+        # fork legs and front brake
+        f'<path d="M 29 -54 L {fw + 3} {-fr - 1} M 24 -51 L {fw - 3} {-fr}" '
         f'stroke="{FG}" stroke-width="1.5"/>',
-        f'<path d="M 30 -56 L 42 -60 M 31 -50 L 42 -54" stroke="{FG}" stroke-width="1.2"/>',
-        f'<path d="M 27 -24 L 33 -26 L 31 -19 L 25 -18" stroke="{LINE}" stroke-width="0.9"/>',
-        f'<path d="M 4 -30 C 8 -42 28 -45 38 -37" stroke="{LINE}" stroke-width="1.2"/>',
-        # engine, radiator, swingarm, shock
-        f'<path d="M 44 -44 L 46 -30 L 68 -30 L 72 -44" stroke="{LINE}" stroke-width="1.2"/>',
-        f'<path d="M 50 -42 L 50 -32 M 56 -42 L 56 -32 M 62 -42 L 62 -32" '
+        f'<path d="M 22 -24 L 28 -26 L 26 -18 L 20 -17" stroke="{LINE}" stroke-width="0.9"/>',
+        # engine and radiator
+        f'<path d="M 36 -40 L 38 -26 L 62 -26 L 66 -42" stroke="{LINE}" stroke-width="1.2"/>',
+        f'<path d="M 42 -38 L 42 -28 M 48 -38 L 48 -28 M 54 -38 L 54 -28" '
         f'stroke="{LINE}" stroke-width="0.7" stroke-opacity=".75"/>',
-        f'<path d="M 68 -30 L {rw} {-r - 1}" stroke="{FG}" stroke-width="1.7"/>',
-        f'<path d="M 72 -44 L 76 -32" stroke="{FG}" stroke-width="1.3"/>',
-        # chain, sprocket, footpeg
-        f'<path d="M 66 -26 L 98 -16 M 68 -31 L 99 -22" stroke="{LINE}" stroke-width="0.8"/>',
-        f'<circle cx="102" cy="-18" r="7" stroke="{LINE}" stroke-width="0.9"/>',
-        f'<path d="M 74 -28 L 82 -27" stroke="{FG}" stroke-width="1.3"/>',
-        # can and tail
-        f'<path d="M 72 -31 C 88 -29 98 -31 103 -37 L 106 -32 C 100 -25 86 -23 72 -26 Z" '
-        f'stroke="{FG}" stroke-width="1.3"/>',
-        f'<path d="M 110 -48 L 102 -48" stroke="{ACCENT}" stroke-width="2.2"/>',
+        # swingarm, shock, chain, sprocket, peg
+        f'<path d="M 64 -27 L {rw} {-rr - 1}" stroke="{FG}" stroke-width="1.7"/>',
+        f'<path d="M 68 -42 L 72 -30" stroke="{FG}" stroke-width="1.3"/>',
+        f'<path d="M 62 -23 L 94 -14 M 64 -28 L 95 -20" stroke="{LINE}" stroke-width="0.8"/>',
+        f'<circle cx="{rw}" cy="{-rr}" r="7" stroke="{LINE}" stroke-width="0.9"/>',
+        f'<path d="M 70 -25 L 78 -24" stroke="{FG}" stroke-width="1.3"/>',
+        # silencer under the tail
+        f'<path d="M 70 -28 C 84 -26 94 -28 100 -34 L 103 -29 '
+        f'C 96 -22 82 -20 70 -23 Z" stroke="{FG}" stroke-width="1.3"/>',
+        # lamps
+        f'<path d="M 8 -52 L 18 -56" stroke="{ACCENT}" stroke-width="2.4"/>',
+        f'<path d="M 113 -45 L 105 -44" stroke="{ACCENT}" stroke-width="2.2"/>',
     ]
-    o += wheel(fw, -r, r, spokes=5, disc=0.56, hub=0.2, phase=0.5)
-    o += wheel(rw, -r, r, spokes=5, disc=0.44, hub=0.2, phase=0.2)
+    o += wheel(fw, -fr, fr, spokes=5, disc=0.56, hub=0.2, phase=0.5)
+    o += wheel(rw, -rr, rr, spokes=5, disc=0.4, hub=0.2, phase=0.2)
     return o
 
 
 def maxiscooter():
-    """Maxi-scooter, nose left. 132 long, 86 tall."""
-    r, fw, rw = 16, 22, 112
+    """Yamaha T-MAX 560. 122 long, 78 tall with the screen down, wheelbase 87, seat 44."""
+    fr, rr, fw, rw = 15, 16, 17, 104
     o = [
-        f'<path d="M 26 -32 L 30 -54 L 44 -60 L 54 -52 L 54 -32 L 78 -32 '
-        f'L 82 -50 L 98 -58 L 122 -56 L 124 -44 L 116 -32 Z" '
-        f'stroke="{FG}" stroke-width="1.9"/>',
-        # screen, mirrors, bar
-        f'<path d="M 38 -58 L 42 -84 L 56 -86" stroke="{FG}" stroke-width="1.5"/>',
-        f'<path d="M 45 -60 L 48 -80 L 57 -81" stroke="{LINE}" stroke-width="1"/>',
-        f'<path d="M 48 -60 L 64 -64 M 52 -62 L 58 -72 L 66 -70" stroke="{FG}" stroke-width="1.3"/>',
-        # dash, keyhole, leg shield seam
-        f'<path d="M 42 -62 L 54 -58" stroke="{LINE}" stroke-width="0.9"/>',
-        f'<path d="M 34 -48 L 48 -44" stroke="{LINE}" stroke-width="0.8"/>',
-        f'<path d="M 30 -44 L 36 -42 L 34 -36 L 28 -37" stroke="{LINE}" stroke-width="0.8"/>',
-        # seat, grab rail, underseat line
-        f'<path d="M 86 -52 L 106 -58 L 122 -53" stroke="{FG}" stroke-width="1.4"/>',
-        f'<path d="M 92 -48 L 120 -48" stroke="{LINE}" stroke-width="0.9"/>',
-        f'<path d="M 108 -58 L 118 -62 L 126 -58" stroke="{FG}" stroke-width="1.2"/>',
-        f'<path d="M 84 -40 L 118 -40" stroke="{LINE}" stroke-width="0.8"/>',
-        # floorboard, fork, fender, swingarm, muffler
-        f'<path d="M 56 -34 L 76 -34" stroke="{LINE}" stroke-width="0.9"/>',
-        f'<path d="M 44 -52 L {fw} {-r} M 38 -50 L {fw - 5} {-r + 1}" '
+        # front shield, floorboard, rear body: the step-through line
+        f'<path d="M 14 -30 C 11 -42 14 -52 22 -56 L 34 -58 '
+        f'C 41 -55 44 -49 44 -42 L 46 -29 L 68 -28 '
+        f'C 70 -36 74 -41 82 -44 L 100 -46 C 112 -46 118 -43 118 -37 '
+        f'L 114 -27 L 92 -25 L 70 -24 L 46 -25 L 16 -26 Z" '
+        f'stroke="{FG}" stroke-width="1.8"/>',
+        # seat, grab rail, tail
+        f'<path d="M 74 -44 C 86 -50 104 -50 116 -44" stroke="{FG}" stroke-width="1.5"/>',
+        f'<path d="M 100 -50 L 112 -54 L 122 -48 L 120 -40" stroke="{FG}" stroke-width="1.4"/>',
+        f'<path d="M 80 -40 L 114 -39" stroke="{LINE}" stroke-width="0.8"/>',
+        # screen, dash, mirrors
+        f'<path d="M 26 -57 C 25 -68 30 -75 38 -78" stroke="{FG}" stroke-width="1.6"/>',
+        f'<path d="M 33 -58 C 32 -66 36 -72 42 -74" stroke="{LINE}" stroke-width="1"/>',
+        f'<path d="M 32 -57 L 44 -54" stroke="{LINE}" stroke-width="0.9"/>',
+        f'<path d="M 38 -56 L 52 -59 M 40 -60 L 46 -68 L 54 -66" stroke="{FG}" stroke-width="1.3"/>',
+        # leg-shield seam, indicator, floorboard edge
+        f'<path d="M 20 -46 L 36 -42" stroke="{LINE}" stroke-width="0.8"/>',
+        f'<path d="M 17 -41 L 24 -39 L 22 -34 L 16 -35" stroke="{LINE}" stroke-width="0.8"/>',
+        f'<path d="M 46 -29 L 66 -28" stroke="{LINE}" stroke-width="0.9"/>',
+        # fork, front fender, swingarm, muffler
+        f'<path d="M 34 -48 L {fw + 2} {-fr} M 29 -46 L {fw - 4} {-fr + 1}" '
         f'stroke="{FG}" stroke-width="1.5"/>',
-        f'<path d="M 8 -27 C 12 -37 30 -40 38 -33" stroke="{LINE}" stroke-width="1.2"/>',
-        f'<path d="M 82 -32 L {rw} {-r}" stroke="{FG}" stroke-width="1.7"/>',
-        f'<path d="M 92 -34 C 104 -32 112 -34 118 -38 L 120 -33 '
-        f'C 112 -28 100 -27 92 -29 Z" stroke="{FG}" stroke-width="1.3"/>',
-        f'<path d="M 108 -46 L 112 -34" stroke="{LINE}" stroke-width="1.1"/>',
+        f'<path d="M 4 -24 C 7 -34 24 -37 32 -31" stroke="{LINE}" stroke-width="1.2"/>',
+        f'<path d="M 70 -27 L {rw} {-rr}" stroke="{FG}" stroke-width="1.7"/>',
+        f'<path d="M 100 -40 L 104 -28" stroke="{LINE}" stroke-width="1.1"/>',
+        f'<path d="M 84 -28 C 96 -26 104 -28 110 -32 L 112 -27 '
+        f'C 104 -22 92 -21 84 -23 Z" stroke="{FG}" stroke-width="1.3"/>',
         # lamps
-        f'<path d="M 28 -46 L 36 -50" stroke="{ACCENT}" stroke-width="2.4"/>',
-        f'<path d="M 123 -46 L 116 -46" stroke="{ACCENT}" stroke-width="2.2"/>',
+        f'<path d="M 16 -47 L 25 -51" stroke="{ACCENT}" stroke-width="2.4"/>',
+        f'<path d="M 120 -43 L 113 -43" stroke="{ACCENT}" stroke-width="2.2"/>',
     ]
-    o += wheel(fw, -r, r, spokes=5, disc=0.52, hub=0.2, phase=0.4)
-    o += wheel(rw, -r, r, spokes=5, disc=0.4, hub=0.2, phase=0.1)
+    o += wheel(fw, -fr, fr, spokes=5, disc=0.52, hub=0.2, phase=0.4)
+    o += wheel(rw, -rr, rr, spokes=5, disc=0.4, hub=0.2, phase=0.1)
     return o
 
 
 def minibike():
-    """Minibike: fat tyres, high bars, round lamp. Nose left, 100 long, 66 tall."""
-    r, fw, rw = 17, 20, 82
+    """Honda Monkey 125. 95 long, 57 tall, wheelbase 63, seat 43, 12-inch wheels."""
+    fr, rr, fw, rw = 14, 14, 15, 79
     o = [
-        f'<path d="M 38 -44 L 46 -50 L 58 -49 L 60 -44 L 70 -52 L 86 -49 L 86 -42 '
-        f'L 58 -40 L 38 -38 Z" stroke="{FG}" stroke-width="1.9"/>',
-        f'<path d="M 60 -44 L 58 -40" stroke="{LINE}" stroke-width="1.1"/>',
-        f'<path d="M 40 -46 L 56 -45" stroke="{LINE}" stroke-width="0.8"/>',
-        # frame, bars, grips, lamp
-        f'<path d="M 36 -45 L 38 -32 L 60 -31" stroke="{FG}" stroke-width="1.4"/>',
-        f'<path d="M 34 -47 L 32 -62 M 24 -64 L 42 -66" stroke="{FG}" stroke-width="1.5"/>',
-        f'<path d="M 25 -65 L 30 -64 M 38 -66 L 42 -66" stroke="{FG}" stroke-width="2.2"/>',
-        f'<circle cx="27" cy="-53" r="7" stroke="{ACCENT}" stroke-width="1.8"/>',
-        f'<path d="M 27 -60 L 32 -58" stroke="{LINE}" stroke-width="1"/>',
-        # fork with gaiters, fender and stay
-        f'<path d="M 34 -47 L {fw + 1} {-r - 2}" stroke="{FG}" stroke-width="1.8"/>',
-        f'<path d="M 32 -44 L 27 -36 M 30 -42 L 25 -34 M 28 -40 L 23 -32" '
+        # peanut tank
+        f'<path d="M 32 -40 C 36 -46 44 -47 50 -45 L 52 -37 '
+        f'L 34 -34 Z" stroke="{FG}" stroke-width="1.8"/>',
+        # banana seat
+        f'<path d="M 50 -43 C 58 -47 72 -47 80 -43 L 80 -38 L 52 -37 Z" '
+        f'stroke="{FG}" stroke-width="1.8"/>',
+        # backbone frame and rear loop
+        f'<path d="M 30 -41 C 33 -34 34 -30 36 -28 L 56 -27" stroke="{FG}" stroke-width="1.5"/>',
+        f'<path d="M 80 -40 L 78 -29" stroke="{FG}" stroke-width="1.4"/>',
+        # high bars with grips, round lamp, mirror stalk
+        f'<path d="M 28 -43 L 26 -55 M 18 -57 L 36 -59" stroke="{FG}" stroke-width="1.6"/>',
+        f'<path d="M 19 -58 L 24 -57 M 32 -59 L 36 -59" stroke="{FG}" stroke-width="2.4"/>',
+        f'<circle cx="22" cy="-47" r="7" stroke="{ACCENT}" stroke-width="1.9"/>',
+        f'<path d="M 22 -54 L 27 -52" stroke="{LINE}" stroke-width="1"/>',
+        # upside-down fork with gaiters, fender and stay
+        f'<path d="M 28 -43 L {fw + 1} {-fr - 1}" stroke="{FG}" stroke-width="1.9"/>',
+        f'<path d="M 26 -40 L 22 -33 M 25 -37 L 21 -30 M 24 -34 L 20 -27" '
         f'stroke="{LINE}" stroke-width="0.8"/>',
-        f'<path d="M 7 -29 C 11 -40 28 -42 35 -35" stroke="{LINE}" stroke-width="1.3"/>',
-        f'<path d="M 12 -31 L 18 -27" stroke="{LINE}" stroke-width="0.8"/>',
-        # engine with fins, chain guard, swingarm, shock, peg
-        f'<path d="M 42 -38 L 44 -26 L 60 -26 L 60 -38 Z" stroke="{LINE}" stroke-width="1.2"/>',
-        f'<path d="M 44 -35 L 58 -35 M 44 -32 L 58 -32 M 44 -29 L 58 -29" '
+        f'<path d="M 4 -25 C 7 -34 22 -36 28 -30" stroke="{LINE}" stroke-width="1.3"/>',
+        # engine with cooling fins, chain guard, twin shock, peg
+        f'<path d="M 36 -34 L 38 -21 L 54 -21 L 54 -34 Z" stroke="{LINE}" stroke-width="1.2"/>',
+        f'<path d="M 38 -31 L 52 -31 M 38 -28 L 52 -28 M 38 -25 L 52 -25" '
         f'stroke="{LINE}" stroke-width="0.7" stroke-opacity=".8"/>',
-        f'<path d="M 58 -31 L {rw} {-r - 1}" stroke="{FG}" stroke-width="1.7"/>',
-        f'<path d="M 62 -30 L 78 -22 L 78 -18 L 62 -26 Z" stroke="{LINE}" stroke-width="0.9"/>',
-        f'<path d="M 82 -42 L 78 -30" stroke="{FG}" stroke-width="1.4"/>',
-        f'<path d="M 56 -27 L 64 -26" stroke="{FG}" stroke-width="1.3"/>',
-        # upswept pipe with heat shield, tail lamp
-        f'<path d="M 60 -27 C 70 -26 78 -28 86 -33 L 88 -29 '
-        f'C 80 -23 70 -22 60 -23 Z" stroke="{FG}" stroke-width="1.3"/>',
-        f'<path d="M 68 -27 L 80 -30" stroke="{LINE}" stroke-width="0.8"/>',
-        f'<path d="M 88 -45 L 84 -45" stroke="{ACCENT}" stroke-width="2"/>',
+        f'<path d="M 56 -27 L {rw} {-rr - 1}" stroke="{FG}" stroke-width="1.7"/>',
+        f'<path d="M 58 -26 L 74 -19 L 74 -15 L 58 -22 Z" stroke="{LINE}" stroke-width="0.9"/>',
+        f'<path d="M 50 -23 L 58 -22" stroke="{FG}" stroke-width="1.3"/>',
+        # upswept pipe with heat shield
+        f'<path d="M 54 -23 C 64 -22 72 -24 80 -29 L 82 -25 '
+        f'C 74 -19 64 -18 54 -19 Z" stroke="{FG}" stroke-width="1.3"/>',
+        f'<path d="M 62 -23 L 74 -26" stroke="{LINE}" stroke-width="0.8"/>',
+        f'<path d="M 84 -39 L 80 -39" stroke="{ACCENT}" stroke-width="2"/>',
     ]
-    o += wheel(fw, -r, r, spokes=8, disc=0.0, hub=0.17, phase=0.2, sw='1.9')
-    o += wheel(rw, -r, r, spokes=8, disc=0.0, hub=0.17, phase=0.4, sw='1.9')
+    o += wheel(fw, -fr, fr, spokes=8, disc=0.5, hub=0.17, phase=0.2, sw='1.9')
+    o += wheel(rw, -rr, rr, spokes=8, disc=0.44, hub=0.17, phase=0.4, sw='1.9')
     return o
 
 
