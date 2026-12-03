@@ -201,8 +201,6 @@ def render(all_items):
     stalls = [('gti', 'Golf GTI'), ('s1000rr', 'S 1000 RR'),
               ('tmax', 'T-MAX 560'), ('monkey', 'Monkey 125')]
     names = [by_slug.get(slug, fallback) for slug, fallback in stalls]
-    hung = [('moulton', 'Moulton'), ('tsubasa', 'Tsubasa')]
-    bike_names = [by_slug.get(slug, fallback) for slug, fallback in hung]
 
     title = 'Garage'
     desc = '세레노가 타는 것들.'
@@ -221,15 +219,10 @@ def render(all_items):
   </section>
 
   <div class="garage-wrap">
-    <div id="garage3d" class="garage-3d" role="button" tabindex="0" aria-expanded="false"
-         aria-label="차고 모형. 누르면 셔터가 열리고, 끌면 돌려볼 수 있습니다." hidden></div>
-    <div class="garage-flat">
-      <button type="button" class="garage-btn" aria-expanded="false">
-        {garage_svg(names, bike_names)}
-      </button>
-    </div>
-    <p class="garage-hint" aria-live="polite">열기 · 끌어서 돌려보기</p>
-    <p class="garage-names">{' · '.join(esc(n) for n in names + bike_names)}</p>
+    <button type="button" class="garage-btn" aria-expanded="false" aria-controls="garage-door">
+      {garage_svg(names)}
+    </button>
+    <p class="garage-hint" aria-live="polite">눌러서 열기</p>
   </div>
 
   <footer>
@@ -249,9 +242,7 @@ def render(all_items):
     btn.setAttribute('aria-expanded', String(!open));
     hint.textContent = open ? '눌러서 열기' : '눌러서 닫기';
   }});
-  if (!window.WebGLRenderingContext) hint.textContent = '눌러서 열기';
 </script>
-<script type="module" src="scene.js"></script>
 </body>
 </html>
 """
