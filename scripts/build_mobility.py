@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Garage page: every machine on one page at /garage/index.html.
+"""Build the Garage page at /garage/index.html: one drawing of a shuttered garage.
 
 Sources
   mobility/data.json      {items: [{slug, name, maker, kind, tagline, lede, specs[[label, value]],
@@ -21,9 +21,14 @@ import html
 import json
 import re
 import shutil
+import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 import markdown  # pip install markdown
+
+from garage_svg import GARAGE_CSS, garage_svg
 
 ROOT = Path(__file__).resolve().parent.parent
 MOB = ROOT / 'mobility'
@@ -107,6 +112,7 @@ PAGE_CSS = """
   .machine .story h3, .machine .log-h { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 400; margin: 0 0 10px; }
   .machine .log { margin-top: 10px; }
   .machine .stats { margin: 10px 0 18px; }
+""" + GARAGE_CSS + """
 </style>
 """
 
@@ -189,62 +195,15 @@ def logbook_html(slug, indent='    '):
     return (f'{indent}<h3 class="log-h">Logbook</h3>\n' + '\n'.join(parts) + '\n')
 
 
-def machine_html(item):
-    slug = item['slug']
-    cover = ''
-    if (MOB / 'img' / f'{slug}-cover.jpg').exists():
-        cover = (f'      <figure class="cover"><img src="../mobility/img/{slug}-cover.jpg" '
-                 f'alt="{esc(item["name"])}" loading="lazy"></figure>\n')
-
-    specs = '\n'.join(f'        <li><b>{esc(k)}</b><span>{esc(v)}</span></li>'
-                      for k, v in item.get('specs', []))
-    specs = f'      <ul class="channels specs">\n{specs}\n      </ul>\n' if specs else ''
-
-    story_parts = []
-    body = story_html(item)
-    if body:
-        story_parts.append('        <div class="body">\n' + body + '\n        </div>')
-    links = []
-    for sl in item.get('posts', []):
-        post = posts_index.get(sl)
-        if post:
-            links.append(f'          <li><a href="../writing/{sl}.html">{esc(post["ko"]["title"])}</a>'
-                         f'<time datetime="{post["date"]}">{ym(post["date"])}</time></li>')
-    if links:
-        story_parts.append('        <ul class="posts">\n' + '\n'.join(links) + '\n        </ul>')
-    story = ''
-    if story_parts:
-        story = ('      <div class="story">\n        <h3>Story</h3>\n'
-                 + '\n'.join(story_parts) + '\n      </div>\n')
-
-    tagline = f'      <p class="tagline">{esc(item["tagline"])}</p>\n' if item.get('tagline') else ''
-    lede = f'      <p class="lede">{esc(item["lede"])}</p>\n' if item.get('lede') else ''
-
-    return (f'    <article class="machine" id="{slug}">\n'
-            f'      <h3 class="m-name">{esc(item["name"])}</h3>\n'
-            f'{tagline}'
-            f'      <div class="rule" aria-hidden="true"></div>\n'
-            f'{lede}{specs}{cover}{story}{logbook_html(slug, "      ")}'
-            f'    </article>\n')
-
-
 def render(all_items):
-    nav = '\n      '.join(f'<a href="#{o["slug"]}">{esc(o["name"])}</a>' for o in all_items)
-
-    groups = []
-    for item in all_items:
-        kind = item.get('kind') or 'Machines'
-        if not groups or groups[-1][0] != kind:
-            groups.append((kind, []))
-        groups[-1][1].append(item)
-
-    sections = []
-    for kind, members in groups:
-        sections.append(f'  <section class="kind">\n    <h2>{esc(kind)}</h2>\n'
-                        + ''.join(machine_html(m) for m in members) + '  </section>\n')
+    # The drawing has four fixed stalls: hatchback, sportbike, maxi-scooter, minibike.
+    by_slug = {i['slug']: i['name'] for i in all_items}
+    stalls = [('gti', 'Golf GTI'), ('s1000rr', 'S 1000 RR'),
+              ('tmax', 'T-MAX 560'), ('monkey', 'Monkey 125')]
+    names = [by_slug.get(slug, fallback) for slug, fallback in stalls]
 
     title = 'Garage'
-    desc = '세레노가 타는 것들. 자동차와 모터사이클, 자전거.'
+    desc = '세레노가 타는 것들.'
     out = head_tpl.replace('[[lang]]', 'ko').replace('[[title]]', esc(title))
     out = out.replace('<meta name="viewport"',
                       f'<meta name="description" content="{esc(desc)}">\n<meta name="viewport"', 1)
@@ -252,18 +211,20 @@ def render(all_items):
     out += f"""<div class="wrap">
   <header>
     <a class="mark" href="../">SERENO</a>
-    <nav aria-label="Garage">
-      {nav}
-    </nav>
   </header>
 
   <section class="g-hero">
     <p class="eyebrow">GARAGE</p>
     <h1>Garage</h1>
-    <p class="lede">{esc(desc)}</p>
   </section>
 
-""" + '\n'.join(sections) + """
+  <div class="garage-wrap">
+    <button type="button" class="garage-btn" aria-expanded="false" aria-controls="garage-door">
+      {garage_svg(names)}
+    </button>
+    <p class="garage-hint" aria-live="polite">눌러서 열기</p>
+  </div>
+
   <footer>
     <span>© 2026 Sereno</span>
     <span>Seoul, KR</span>
@@ -271,20 +232,16 @@ def render(all_items):
 </div>
 <script>
   const header = document.querySelector('header');
-  const nav = header.querySelector('nav');
-  const links = [...nav.querySelectorAll('a[href^="#"]')];
-  const machines = links.map(a => document.getElementById(a.getAttribute('href').slice(1)));
-  const onScroll = () => {
-    header.classList.toggle('scrolled', window.scrollY > 8);
-    const line = header.offsetHeight + innerHeight * 0.25;
-    let current = null;
-    machines.forEach((m, i) => { if (m && m.getBoundingClientRect().top <= line) current = links[i]; });
-    links.forEach(a => a.classList.toggle('active', a === current));
-    if (current && nav.scrollWidth > nav.clientWidth) {
-      nav.scrollTo({ left: Math.max(0, current.offsetLeft - 16), behavior: 'smooth' });
-    }
-  };
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+  addEventListener('scroll', onScroll, {{ passive: true }}); onScroll();
+
+  const btn = document.querySelector('.garage-btn');
+  const hint = document.querySelector('.garage-hint');
+  btn.addEventListener('click', () => {{
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    hint.textContent = open ? '눌러서 열기' : '눌러서 닫기';
+  }});
 </script>
 </body>
 </html>
@@ -296,7 +253,7 @@ RESERVED = {'writing', 'photos', 'map', 'scripts', 'mobility', 'arario', 'sehee'
 GARAGE = ROOT / 'garage'
 GARAGE.mkdir(exist_ok=True)
 (GARAGE / 'index.html').write_text(render(items), encoding='utf-8')
-print('built /garage/ with', len(items), 'machines')
+print('built /garage/ with', len(items), 'machines in data,', 4, 'drawn')
 
 # Clean up the per-machine folders left over from the previous layout.
 built_file = MOB / 'built.json'
