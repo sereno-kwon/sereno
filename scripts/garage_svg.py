@@ -319,7 +319,12 @@ GARAGE_CSS = f"""
   .garage .g-door {{ transition: transform 1.05s cubic-bezier(.33,.9,.2,1); }}
   .garage-btn[aria-expanded="true"] .g-door {{ transform: translateY({-DH - 3}px); }}
   .garage-btn[aria-expanded="true"] .g-label {{ opacity: 1; }}
-  .garage-hint {{ margin: 4px 0 0; font-size: 13px; color: var(--muted); letter-spacing: .02em; }}
+  .garage-hint {{ margin: 10px 0 0; font-size: 13px; color: var(--muted); letter-spacing: .02em; }}
+  .garage-names {{ margin: 4px 0 0; font-size: 13px; color: var(--muted); letter-spacing: .04em; }}
+  .garage-3d {{ touch-action: pan-y; cursor: grab; border-radius: 4px; }}
+  .garage-3d:active {{ cursor: grabbing; }}
+  .garage-3d:focus-visible {{ outline: 2px solid var(--accent); outline-offset: 4px; }}
+  .garage-3d canvas {{ display: block; width: 100%; height: auto; border-radius: 4px; }}
   @media (prefers-reduced-motion: reduce) {{
     .garage .g-door, .garage .g-label {{ transition: none; }}
   }}
