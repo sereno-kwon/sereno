@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Mobility pages: one page per machine at /<slug>/index.html.
+"""Build the Garage page: every machine on one page at /garage/index.html.
 
 Sources
   mobility/data.json      {items: [{slug, name, maker, kind, tagline, lede, specs[[label, value]],
@@ -12,9 +12,10 @@ Sources
   mobility/img/<slug>-cover.jpg   Photo under the page title (optional).
   mobility/logbook.json   Public 차계부 summary from scripts/summarize_logbook.py (odometer, economy, service).
   writing/index.json      Titles for posts linked through Writing's 관련 이동수단.
-Style    the <head> of scripts/post_template.html, so these pages move with Writing.
-Output   <slug>/index.html for every item, and mobility/built.json (slugs built last time; folders of
-         machines that disappear from data.json are removed). Generated, do not edit by hand.
+Style    the <head> of scripts/post_template.html, so the page moves with Writing.
+Output   garage/index.html, and mobility/built.json (slugs of the old per-machine folders, kept so
+         that /<slug>/ left over from the previous layout is cleaned up). Generated, do not edit
+         by hand.
 """
 import html
 import json
@@ -30,7 +31,7 @@ data = json.loads((MOB / 'data.json').read_text(encoding='utf-8'))
 items = sorted(data['items'], key=lambda i: (i.get('order') if i.get('order') is not None else 999, i['name']))
 
 tpl = (ROOT / 'scripts/post_template.html').read_text(encoding='utf-8')
-head = tpl.split('</style>\n</head>', 1)[0] + '</style>\n'
+head_tpl = tpl.split('</style>\n</head>', 1)[0] + '</style>\n'
 
 
 def load_json(p, default):
@@ -85,24 +86,52 @@ PAGE_CSS = """
   .others a { font-size: 14px; }
   .others a[aria-current] { color: var(--muted); border-color: transparent; pointer-events: none; }
   nav a.active::after { background: var(--accent); }
+
+  /* Garage: every machine on one page */
+  .g-hero { padding-block: 72px 8px; }
+  .g-hero h1 { font-family: "Poppins", var(--body); font-style: italic; font-weight: 700; font-size: clamp(38px, 7vw, 52px); line-height: 1.05; letter-spacing: -.015em; margin: 14px 0 12px; }
+  .g-hero .lede { max-width: 44ch; }
+  .kind { padding-block: 56px 0; }
+  .kind > h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 400; margin: 0 0 4px; }
+  .kind > h2::after { display: none; }
+  .machine { padding-block: 32px 36px; border-top: 1px solid var(--line); scroll-margin-top: 76px; }
+  .machine:first-of-type { border-top: 0; padding-top: 12px; }
+  .m-name { font-family: "Poppins", var(--body); font-style: italic; font-weight: 700; font-size: clamp(26px, 4.4vw, 34px); line-height: 1.1; letter-spacing: -.012em; margin: 0 0 8px; }
+  .m-name::after { display: none; }
+  .machine .tagline { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+  .machine .rule { width: 36px; height: 4px; background: var(--swatch, var(--accent)); box-shadow: inset 0 0 0 1px var(--line); margin: 0 0 20px; border-radius: 1px; }
+  .machine .lede { font-size: 17px; max-width: 46ch; margin: 0 0 22px; }
+  .machine .specs { margin: 0; }
+  .machine .cover { margin: 22px 0 0; }
+  .machine .story { margin-top: 26px; }
+  .machine .story h3, .machine .log-h { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 400; margin: 0 0 10px; }
+  .machine .log { margin-top: 10px; }
+  .machine .stats { margin: 10px 0 18px; }
 </style>
 """
 
 
-def accent_css(item):
-    a, d, sw = item.get('accent'), item.get('accent_dark'), item.get('swatch')
-    root = []
-    if a:
-        root.append(f'--accent: {a};')
-    if sw:
-        root.append(f'--swatch: {sw};')
-    if not root:
+def accent_css(all_items):
+    """One style block: each machine carries its own accent and swatch, scoped to its article."""
+    light, dark = [], []
+    for item in all_items:
+        a, d, sw = item.get('accent'), item.get('accent_dark'), item.get('swatch')
+        decl = []
+        if a:
+            decl.append(f'--accent: {a};')
+        if sw:
+            decl.append(f'--swatch: {sw};')
+        if decl:
+            light.append(f'  #{item["slug"]} {{ {" ".join(decl)} }}')
+        if a:
+            dark.append(f'    #{item["slug"]} {{ --accent: {d or a}; }}')
+    if not light:
         return ''
-    out = '<style>\n  :root { ' + ' '.join(root) + ' }\n'
-    if a:
-        d = d or a
-        out += (f'  @media (prefers-color-scheme: dark) {{ :root:not([data-theme="light"]) {{ --accent: {d}; }} }}\n'
-                f'  :root[data-theme="dark"] {{ --accent: {d}; }}\n')
+    out = '<style>\n' + '\n'.join(light) + '\n'
+    if dark:
+        auto = '\n'.join(f'    :root:not([data-theme="light"]) {s.strip()}' for s in dark)
+        forced = '\n'.join(f'  :root[data-theme="dark"] {s.strip()}' for s in dark)
+        out += ('  @media (prefers-color-scheme: dark) {\n' + auto + '\n  }\n' + forced + '\n')
     return out + '</style>\n'
 
 
@@ -138,7 +167,7 @@ def story_html(item):
     return markdown.markdown(body, extensions=['nl2br', 'sane_lists'])
 
 
-def logbook_html(slug):
+def logbook_html(slug, indent='    '):
     lb = logbook.get(slug)
     if not lb or not (lb.get('odometer') or lb.get('service')):
         return ''
@@ -149,87 +178,92 @@ def logbook_html(slug):
         stats.append(f'<div class="stat"><b>{lb["economy"]}<small>km/L</small></b><span>평균 연비</span></div>')
     if lb.get('since'):
         stats.append(f'<div class="stat"><b>{ym(lb["since"])}</b><span>기록 시작</span></div>')
-    parts = ['    <div class="stats">\n      ' + '\n      '.join(stats) + '\n    </div>'] if stats else []
+    parts = [f'{indent}<div class="stats">\n{indent}  ' + f'\n{indent}  '.join(stats) + f'\n{indent}</div>'] if stats else []
     rows = []
     for s in lb.get('service', []):
         km = f'<span class="km"> · {s["km"]:,}km</span>' if s.get('km') else ''
-        rows.append(f'      <li><time datetime="{esc(s.get("date", ""))}">{esc(ym(s.get("date")))}</time>'
+        rows.append(f'{indent}  <li><time datetime="{esc(s.get("date", ""))}">{esc(ym(s.get("date")))}</time>'
                     f'<div><span class="kind">{esc(s.get("kind", ""))}</span><b>{esc(s.get("title", ""))}</b>{km}</div></li>')
     if rows:
-        parts.append('    <ul class="log">\n' + '\n'.join(rows) + '\n    </ul>')
-    return '  <section>\n    <h2>Logbook</h2>\n' + '\n'.join(parts) + '\n  </section>\n\n'
+        parts.append(f'{indent}<ul class="log">\n' + '\n'.join(rows) + f'\n{indent}</ul>')
+    return (f'{indent}<h3 class="log-h">Logbook</h3>\n' + '\n'.join(parts) + '\n')
 
 
-def render(item):
+def machine_html(item):
     slug = item['slug']
-    nav = '\n      '.join(
-        f'<a href="../{o["slug"]}/"{" class=\"active\" aria-current=\"page\"" if o["slug"] == slug else ""}>{esc(o["name"])}</a>'
-        for o in items)
-
     cover = ''
     if (MOB / 'img' / f'{slug}-cover.jpg').exists():
-        cover = f'  <figure class="cover"><img src="../mobility/img/{slug}-cover.jpg" alt="{esc(item["name"])}"></figure>\n\n'
+        cover = (f'      <figure class="cover"><img src="../mobility/img/{slug}-cover.jpg" '
+                 f'alt="{esc(item["name"])}" loading="lazy"></figure>\n')
 
-    specs = '\n'.join(f'      <li><b>{esc(k)}</b><span>{esc(v)}</span></li>' for k, v in item.get('specs', []))
+    specs = '\n'.join(f'        <li><b>{esc(k)}</b><span>{esc(v)}</span></li>'
+                      for k, v in item.get('specs', []))
+    specs = f'      <ul class="channels specs">\n{specs}\n      </ul>\n' if specs else ''
 
-    parts = []
+    story_parts = []
     body = story_html(item)
     if body:
-        parts.append(f'    <div class="body">\n{body}\n    </div>')
+        story_parts.append('        <div class="body">\n' + body + '\n        </div>')
     links = []
-    for s in item.get('posts', []):
-        p = posts_index.get(s)
-        if p:
-            links.append(f'      <li><a href="../writing/{s}.html">{esc(p["ko"]["title"])}</a>'
-                         f'<time datetime="{p["date"]}">{ym(p["date"])}</time></li>')
+    for sl in item.get('posts', []):
+        post = posts_index.get(sl)
+        if post:
+            links.append(f'          <li><a href="../writing/{sl}.html">{esc(post["ko"]["title"])}</a>'
+                         f'<time datetime="{post["date"]}">{ym(post["date"])}</time></li>')
     if links:
-        parts.append('    <ul class="posts">\n' + '\n'.join(links) + '\n    </ul>')
-    story = '\n'.join(parts) or '    <p class="empty">아직 쓰지 않은 이야기입니다.</p>'
+        story_parts.append('        <ul class="posts">\n' + '\n'.join(links) + '\n        </ul>')
+    story = ''
+    if story_parts:
+        story = ('      <div class="story">\n        <h3>Story</h3>\n'
+                 + '\n'.join(story_parts) + '\n      </div>\n')
 
-    others = '\n'.join(
-        f'      <li><a href="../{o["slug"]}/"{" aria-current=\"page\"" if o["slug"] == slug else ""}>{esc(o["name"])}</a></li>'
-        for o in items)
+    tagline = f'      <p class="tagline">{esc(item["tagline"])}</p>\n' if item.get('tagline') else ''
+    lede = f'      <p class="lede">{esc(item["lede"])}</p>\n' if item.get('lede') else ''
 
-    title = item['name']
-    out = head.replace('[[lang]]', 'ko').replace('[[title]]', esc(title))
+    return (f'    <article class="machine" id="{slug}">\n'
+            f'      <h3 class="m-name">{esc(item["name"])}</h3>\n'
+            f'{tagline}'
+            f'      <div class="rule" aria-hidden="true"></div>\n'
+            f'{lede}{specs}{cover}{story}{logbook_html(slug, "      ")}'
+            f'    </article>\n')
+
+
+def render(all_items):
+    nav = '\n      '.join(f'<a href="#{o["slug"]}">{esc(o["name"])}</a>' for o in all_items)
+
+    groups = []
+    for item in all_items:
+        kind = item.get('kind') or 'Machines'
+        if not groups or groups[-1][0] != kind:
+            groups.append((kind, []))
+        groups[-1][1].append(item)
+
+    sections = []
+    for kind, members in groups:
+        sections.append(f'  <section class="kind">\n    <h2>{esc(kind)}</h2>\n'
+                        + ''.join(machine_html(m) for m in members) + '  </section>\n')
+
+    title = 'Garage'
+    desc = '세레노가 타는 것들. 자동차와 모터사이클, 자전거.'
+    out = head_tpl.replace('[[lang]]', 'ko').replace('[[title]]', esc(title))
     out = out.replace('<meta name="viewport"',
-                      f'<meta name="description" content="{esc(item.get("lede", ""))}">\n<meta name="viewport"', 1)
-    out += PAGE_CSS + accent_css(item) + '</head>\n<body>\n'
+                      f'<meta name="description" content="{esc(desc)}">\n<meta name="viewport"', 1)
+    out += PAGE_CSS + accent_css(all_items) + '</head>\n<body>\n'
     out += f"""<div class="wrap">
   <header>
     <a class="mark" href="../">SERENO</a>
-    <nav aria-label="Mobility">
+    <nav aria-label="Garage">
       {nav}
     </nav>
   </header>
 
-  <section class="m-hero">
-    <p class="eyebrow">MOBILITY · {esc(item.get('kind', ''))}</p>
-    <h1>{esc(title)}</h1>
-    <p class="tagline">{esc(item.get('tagline', ''))}</p>
-    <div class="rule" aria-hidden="true"></div>
-    <p class="lede">{esc(item.get('lede', ''))}</p>
+  <section class="g-hero">
+    <p class="eyebrow">GARAGE</p>
+    <h1>Garage</h1>
+    <p class="lede">{esc(desc)}</p>
   </section>
 
-{cover}  <section>
-    <h2>Machine</h2>
-    <ul class="channels specs">
-{specs}
-    </ul>
-  </section>
-
-  <section class="story">
-    <h2>Story</h2>
-{story}
-  </section>
-
-{logbook_html(slug)}  <section>
-    <h2>Mobility</h2>
-    <ul class="others">
-{others}
-    </ul>
-  </section>
-
+""" + '\n'.join(sections) + """
   <footer>
     <span>© 2026 Sereno</span>
     <span>Seoul, KR</span>
@@ -237,10 +271,20 @@ def render(item):
 </div>
 <script>
   const header = document.querySelector('header');
-  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
-  window.addEventListener('scroll', onScroll, {{ passive: true }}); onScroll();
-  const active = document.querySelector('nav a.active');
-  if (active) {{ const nav = active.parentElement; if (nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, active.offsetLeft - 16); }}
+  const nav = header.querySelector('nav');
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  const machines = links.map(a => document.getElementById(a.getAttribute('href').slice(1)));
+  const onScroll = () => {
+    header.classList.toggle('scrolled', window.scrollY > 8);
+    const line = header.offsetHeight + innerHeight * 0.25;
+    let current = null;
+    machines.forEach((m, i) => { if (m && m.getBoundingClientRect().top <= line) current = links[i]; });
+    links.forEach(a => a.classList.toggle('active', a === current));
+    if (current && nav.scrollWidth > nav.clientWidth) {
+      nav.scrollTo({ left: Math.max(0, current.offsetLeft - 16), behavior: 'smooth' });
+    }
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
 </script>
 </body>
 </html>
@@ -248,23 +292,17 @@ def render(item):
     return out
 
 
-RESERVED = {'writing', 'photos', 'map', 'scripts', 'mobility', 'arario', 'sehee', '.git'}
+RESERVED = {'writing', 'photos', 'map', 'scripts', 'mobility', 'arario', 'sehee', 'garage', '.git'}
+GARAGE = ROOT / 'garage'
+GARAGE.mkdir(exist_ok=True)
+(GARAGE / 'index.html').write_text(render(items), encoding='utf-8')
+print('built /garage/ with', len(items), 'machines')
+
+# Clean up the per-machine folders left over from the previous layout.
 built_file = MOB / 'built.json'
-previous = set(load_json(built_file, []))
-current = []
-for item in items:
-    slug = item['slug']
-    if not re.fullmatch(r'[a-z0-9-]+', slug) or slug in RESERVED:
-        print('skip (bad slug):', slug)
-        continue
-    d = ROOT / slug
-    d.mkdir(exist_ok=True)
-    (d / 'index.html').write_text(render(item), encoding='utf-8')
-    current.append(slug)
-    print('built', f'/{slug}/')
-for gone in sorted(previous - set(current)):
+for gone in sorted(set(load_json(built_file, []))):
     d = ROOT / gone
-    if gone not in RESERVED and d.is_dir() and {p.name for p in d.iterdir()} <= {'index.html'}:
+    if gone not in RESERVED and d.is_dir() and {f.name for f in d.iterdir()} <= {'index.html'}:
         shutil.rmtree(d)
         print('removed', f'/{gone}/')
-built_file.write_text(json.dumps(current) + '\n', encoding='utf-8')
+built_file.write_text(json.dumps([]) + '\n', encoding='utf-8')
