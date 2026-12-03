@@ -214,7 +214,7 @@ def render(all_items):
   </header>
 
   <section class="g-hero">
-    <p class="eyebrow">GARAGE</p>
+    <p class="eyebrow">MOTO</p>
     <h1>Garage</h1>
   </section>
 
