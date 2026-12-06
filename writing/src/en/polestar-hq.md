@@ -1,5 +1,5 @@
 ---
-title: The Polestar headquarters, one sheet of white glass over grey concrete
+title: One sheet of white glass over grey concrete
 date: 2026-12-07
 slug: polestar-hq
 summary: How the ugliest building in Torslanda became the face of Polestar with a single sheet of white glass. Reading The Cube through its architecture and materials.
