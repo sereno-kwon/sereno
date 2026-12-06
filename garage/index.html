@@ -260,6 +260,26 @@
   .garage-btn[aria-expanded="true"] .g-door { transform: translateY(-222px); }
   .garage-btn[aria-expanded="true"] .g-label { opacity: 1; }
   .garage-hint { margin: 12px 0 0; font-size: 13px; color: var(--muted); letter-spacing: .02em; }
+
+  /* Riding log: one line each, under the garage */
+  .ridelog { margin-top: 56px; padding-top: 26px; border-top: 1px solid var(--line); }
+  .ridelog h2 { font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--muted); font-weight: 400; margin: 0 0 18px; padding: 0; border: 0; }
+  .ridelog h2::after, .ridelog h2::before { content: none; }
+  .ridelog ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .ridelog li { display: grid; grid-template-columns: 5.4em 8em 1fr; gap: 14px;
+    align-items: baseline; margin: 0; padding: 0; }
+  .ridelog li::before { content: none; }
+  .ridelog time { font-family: var(--mono, ui-monospace, monospace); font-size: 11.5px;
+    letter-spacing: .05em; color: var(--muted); white-space: nowrap; }
+  .ridelog .m { font-size: 12.5px; letter-spacing: .02em; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; }
+  .ridelog p { margin: 0; font-size: 14.5px; line-height: 1.65; }
+  @media (max-width: 560px) {
+    .ridelog li { grid-template-columns: max-content 1fr; gap: 3px 8px; }
+    .ridelog .m::before { content: "· "; color: var(--muted); }
+    .ridelog p { grid-column: 1 / -1; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .garage .g-door, .garage .g-label { transition: none; }
   }

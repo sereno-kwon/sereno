@@ -11,6 +11,9 @@ Sources
                           Falls back to item.story paragraphs when the file is missing.
   mobility/img/<slug>-cover.jpg   Photo under the page title (optional).
   mobility/logbook.json   Public 차계부 summary from scripts/summarize_logbook.py (odometer, economy, service).
+  mobility/log.json       [{date: "YYYY-MM-DD", slug, note}] newest first, from the Notion
+                          "라이딩 메모" database (공개에 체크한 행만). One line each, shown under
+                          the garage. Written by the same Monday sync.
   writing/index.json      Titles for posts linked through Writing's 관련 이동수단.
 Style    the <head> of scripts/post_template.html, so the page moves with Writing.
 Output   garage/index.html, and mobility/built.json (slugs of the old per-machine folders, kept so
@@ -45,6 +48,7 @@ def load_json(p, default):
 
 posts_index = {p['slug']: p for p in load_json(ROOT / 'writing/index.json', [])}
 logbook = load_json(MOB / 'logbook.json', {})
+ridelog = load_json(MOB / 'log.json', [])
 esc = html.escape
 
 PAGE_CSS = """
@@ -195,6 +199,32 @@ def logbook_html(slug, indent='    '):
     return (f'{indent}<h3 class="log-h">Logbook</h3>\n' + '\n'.join(parts) + '\n')
 
 
+KO_DATE = '{m}월 {d}일'
+
+
+def ridelog_html(names):
+    """One line per ride: date, what was ridden, the note."""
+    if not ridelog:
+        return ''
+    by_slug = dict(names)
+    rows = []
+    for e in ridelog:
+        d = (e.get('date') or '')[:10]
+        label = ''
+        if len(d) == 10:
+            label = KO_DATE.format(m=int(d[5:7]), d=int(d[8:10]))
+        slug = e.get('slug') or ''
+        machine = esc(by_slug.get(slug, e.get('machine') or ''))
+        rows.append(
+            f'      <li>'
+            f'<time datetime="{esc(d)}">{esc(label)}</time>'
+            f'<span class="m" data-m="{esc(slug)}">{machine}</span>'
+            f'<p>{esc(e.get("note") or "")}</p>'
+            f'</li>')
+    return ('  <section class="ridelog">\n    <h2>라이딩 메모</h2>\n    <ul>\n'
+            + '\n'.join(rows) + '\n    </ul>\n  </section>\n\n')
+
+
 def render(all_items):
     # Five fixed stalls: hatchback, sportbike, maxi-scooter, minibike, road bike.
     by_slug = {i['slug']: i['name'] for i in all_items}
@@ -229,7 +259,7 @@ def render(all_items):
     <p class="garage-hint" aria-live="polite">눌러서 열기</p>
   </div>
 
-  <footer>
+{ridelog_html(zip([s for s, _ in stalls], names))}  <footer>
     <span>© 2026 Sereno</span>
     <span>Seoul, KR</span>
   </footer>

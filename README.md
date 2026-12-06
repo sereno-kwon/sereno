@@ -25,16 +25,14 @@
 
 ## Mobility
 
-이동수단마다 한 페이지씩 둡니다: `/gti/`, `/monkey/`, `/tmax/`, `/s1000rr/`, `/moulton/`, `/tsubasa/`. 내용은 노션 데이터베이스에서 오고, 월요일 동기화가 반영합니다.
-- **Mobility**: 이동수단 하나가 한 줄. 이름, 슬러그(URL), 종류, 한 줄, 리드, 제원(줄마다 `항목: 값`), 차체색·강조색, 순서, 표시. **페이지 본문이 Story**가 됩니다. 표시를 끄면 페이지가 내려갑니다.
+이동수단은 `/garage/` 한 페이지에 모읍니다. 셔터를 누르면 열리고 안에 네 대, 밖에 자전거 한 대가 보입니다. 내용은 노션 데이터베이스에서 오고, 월요일 동기화가 반영합니다.
+- **Mobility**: 이동수단 하나가 한 줄. 차고 그림의 이름표는 여기 이름을 씁니다(슬러그 `gti`, `s1000rr`, `tmax`, `monkey`, `tsubasa`).
 - **차계부**: 주유·정비·지출 기록. 사이트(Logbook)에는 누적 주행거리, 평균 연비(가득 주유 기준), 정비·소모품 이력(날짜, 구분, 내용, km)만 나갑니다. **금액·장소·메모는 저장소에 절대 들어오지 않습니다**: 동기화가 원본을 저장소 밖 임시 파일로 받아 `scripts/summarize_logbook.py`로 공개 요약(`mobility/logbook.json`)만 만듭니다.
-- **Writing**의 "관련 이동수단" 릴레이션: 글을 걸면 그 이동수단 Story 아래에 글이 연결됩니다.
+- **라이딩 메모**: 한 줄짜리 라이딩 기록. 한 줄(제목), 날짜, 이동수단(Mobility 릴레이션), 공개. **공개에 체크한 것만** 차고 그림 아래에 최근 순으로 올라갑니다. 폰에서 노션으로 적고, 동기화가 `mobility/log.json`을 다시 씁니다.
 
-이미지는 구글 드라이브 **SERENO Mobility** 폴더에 둡니다.
-- `<슬러그>-cover.jpg`: 제목 아래 대표 사진 (예: `gti-cover.jpg`)
-- `<슬러그>-<번호>.jpg`: Story 사진. 노션 본문의 n번째 이미지 자리에 들어가고, 자리가 없으면 Story 끝에 순서대로 붙습니다.
+차고 그림은 `scripts/garage_svg.py`가 그립니다. 차량 비율은 제조사 공표 제원(전장·축거·시트고·타이어 외경)을 1 단위 = 1/18 m로 환산한 것이고, 치수는 그 파일 머리말에 적어두었습니다.
 
-생성: `mobility/data.json`(이동수단), `mobility/src/<슬러그>.md`(Story), `mobility/img/`, `mobility/logbook.json` → `python3 scripts/build_mobility.py` → 각 폴더의 `index.html`. 이 파일들은 동기화가 만들므로 직접 편집하지 않습니다.
+생성: `mobility/data.json`(이동수단 이름), `mobility/log.json`(라이딩 메모), `mobility/logbook.json` → `python3 scripts/build_mobility.py` → `garage/index.html`. 이 파일들은 동기화가 만드므로 직접 편집하지 않습니다.
 
 ## Map
 
