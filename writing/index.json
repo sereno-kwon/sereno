@@ -1,5 +1,23 @@
 [
   {
+    "slug": "polestar-hq",
+    "date": "2026-12-07",
+    "ko": {
+      "title": "폴스타 본사, 회색 콘크리트를 감싼 흰 유리 한 장",
+      "summary": "토르슬란다에서 가장 못생긴 건물이 흰 유리 한 장으로 폴스타의 얼굴이 되기까지, 건축과 소재로 읽는 더 큐브."
+    },
+    "en": {
+      "title": "The Polestar headquarters, one sheet of white glass over grey concrete",
+      "summary": "How the ugliest building in Torslanda became the face of Polestar with a single sheet of white glass. Reading The Cube through its architecture and materials.",
+      "translated": "auto"
+    },
+    "ja": {
+      "title": "ポールスター本社、グレーのコンクリートを包んだ一枚の白いガラス",
+      "summary": "トーシュランダで最も醜い建物が、一枚の白いガラスでポールスターの顔になるまで。建築と素材から読む「ザ・キューブ」。",
+      "translated": "auto"
+    }
+  },
+  {
     "slug": "ai-tesla",
     "date": "2026-11-30",
     "ko": {
