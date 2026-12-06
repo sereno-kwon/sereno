@@ -221,12 +221,57 @@ def minibike():
     return o
 
 
+def roadbike():
+    """Tsubasa Crow, a carbon road bike. 93 long, 58 to the saddle, wheelbase 55,
+    700c x 28 (678 mm o.d.). Geometry from a large road frame: the Crow is custom-built,
+    so no single published chart exists."""
+    r, fw, rw = 19, 19, 74
+    bb = (52, -15)                      # bottom bracket
+    ht_t, ht_b = (31, -47), (34, -37)   # head tube top and bottom
+    st_t = (61, -45)                    # seat cluster
+    o = [
+        # frame: down tube, seat tube, top tube, head tube, stays
+        f'<path d="M {bb[0]} {bb[1]} L {ht_b[0]} {ht_b[1]} '
+        f'M {bb[0]} {bb[1]} L {st_t[0]} {st_t[1]} '
+        f'M {ht_t[0]} {ht_t[1]} L {st_t[0]} {st_t[1]} '
+        f'M {ht_t[0]} {ht_t[1]} L {ht_b[0]} {ht_b[1]} '
+        f'M {bb[0]} {bb[1]} L {rw} {-r} '
+        f'M {st_t[0]} {st_t[1]} L {rw} {-r}" stroke="{FG}" stroke-width="1.6"/>',
+        # fork with a slight rake
+        f'<path d="M {ht_b[0]} {ht_b[1]} C 30 -32 24 -25 {fw} {-r}" '
+        f'stroke="{FG}" stroke-width="1.6"/>',
+        # seatpost and saddle
+        f'<path d="M {st_t[0]} {st_t[1]} L 64 -57" stroke="{FG}" stroke-width="1.4"/>',
+        f'<path d="M 56 -58 C 62 -60 70 -60 74 -58 L 72 -56 L 58 -56 Z" '
+        f'stroke="{FG}" stroke-width="1.5"/>',
+        # stem and drop bar
+        f'<path d="M {ht_t[0]} {ht_t[1]} L 25 -49" stroke="{FG}" stroke-width="1.4"/>',
+        f'<path d="M 25 -49 C 18 -49 15 -45 16 -41 C 17 -37 21 -36 24 -38" '
+        f'stroke="{FG}" stroke-width="1.6"/>',
+        f'<path d="M 25 -49 L 33 -48" stroke="{FG}" stroke-width="1.4"/>',
+        # chainset, cassette, chain
+        f'<circle cx="{bb[0]}" cy="{bb[1]}" r="6" stroke="{FG}" stroke-width="1.2"/>',
+        f'<circle cx="{bb[0]}" cy="{bb[1]}" r="2" stroke="{LINE}" stroke-width="1"/>',
+        f'<circle cx="{rw}" cy="{-r}" r="3.4" stroke="{LINE}" stroke-width="1"/>',
+        f'<path d="M 52 -21 L 74 -22 M 52 -9 L 72 -16" stroke="{LINE}" stroke-width="0.8"/>',
+        # rear derailleur and bottle cage
+        f'<path d="M 74 -15 L 73 -9 L 76 -7" stroke="{LINE}" stroke-width="1"/>',
+        f'<path d="M 42 -27 L 46 -20 M 40 -26 L 44 -19" stroke="{LINE}" stroke-width="0.9"/>',
+        # bar tape and brake hood
+        f'<path d="M 19 -47 L 16 -42" stroke="{ACCENT}" stroke-width="2.2"/>',
+    ]
+    for cx in (fw, rw):
+        o += wheel(cx, -r, r, spokes=12, disc=0.0, hub=0.1, phase=0.26, sw='1.4')
+    return o
+
+
 # stall: (x at the nose, drawn length, scale, shape)
-K = 1.2
-STALLS = [(115, 238, car), (431, 120, sportbike), (605, 132, maxiscooter), (793, 100, minibike)]
+K = 1.06                      # five of them now have to share the bay
+STALLS = [(110, 238, car), (381, 120, sportbike), (527, 132, maxiscooter),
+          (686, 100, minibike), (811, 93, roadbike)]
 
 
-def garage_svg(labels=('Golf GTI', 'S 1000 RR', 'T-MAX 560', 'Monkey 125')):
+def garage_svg(labels=('Golf GTI', 'S 1000 RR', 'T-MAX 560', 'Monkey 125', 'Tsubasa Crow')):
     door_h = FLOOR - OPEN_Y0
     o = []
 

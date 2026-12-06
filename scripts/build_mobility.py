@@ -196,11 +196,15 @@ def logbook_html(slug, indent='    '):
 
 
 def render(all_items):
-    # The drawing has four fixed stalls: hatchback, sportbike, maxi-scooter, minibike.
+    # Five fixed stalls: hatchback, sportbike, maxi-scooter, minibike, road bike.
     by_slug = {i['slug']: i['name'] for i in all_items}
     stalls = [('gti', 'Golf GTI'), ('s1000rr', 'S 1000 RR'),
-              ('tmax', 'T-MAX 560'), ('monkey', 'Monkey 125')]
-    names = [by_slug.get(slug, fallback) for slug, fallback in stalls]
+              ('tmax', 'T-MAX 560'), ('monkey', 'Monkey 125'),
+              ('tsubasa', 'Tsubasa Crow')]
+    # Notion holds the brand name for some of these; keep the model name where the
+    # stall is drawn as one particular model.
+    names = [by_slug.get(slug, fallback) if len(by_slug.get(slug, '').split()) > 1 else fallback
+             for slug, fallback in stalls]
 
     title = 'Garage'
     desc = '세레노가 타는 것들.'
@@ -253,7 +257,7 @@ RESERVED = {'writing', 'photos', 'map', 'scripts', 'mobility', 'arario', 'sehee'
 GARAGE = ROOT / 'garage'
 GARAGE.mkdir(exist_ok=True)
 (GARAGE / 'index.html').write_text(render(items), encoding='utf-8')
-print('built /garage/ with', len(items), 'machines in data,', 4, 'drawn')
+print('built /garage/ with', len(items), 'machines in data,', 5, 'drawn')
 
 # Clean up the per-machine folders left over from the previous layout.
 built_file = MOB / 'built.json'
