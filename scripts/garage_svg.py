@@ -19,8 +19,11 @@ W, H = 1000, 540
 FLOOR = 470                      # where the machines stand
 OPEN_X0, OPEN_X1 = 90, 930       # doorway
 OPEN_Y0 = 250
-EAVE, APEX = 150, 36
 WALL_X0, WALL_X1 = 50, 950
+TOP = 94                         # parapet; the roof is flat
+PANELS = 15                      # glass panels across the elevation
+RIB_X0, RIB_X1 = 168, 832        # the ribbon window
+RIB_Y0, RIB_Y1 = 152, 184
 
 
 # Real dimensions, so the four stand in true relation to one another.
@@ -272,49 +275,91 @@ STALLS = [(110, 238, car), (381, 120, sportbike), (527, 132, maxiscooter),
 
 
 def garage_svg(labels=('Golf GTI', 'S 1000 RR', 'T-MAX 560', 'Monkey 125', 'Tsubasa Crow')):
+    """A flat white box under a printed-glass skin, which rolls up to show the bay.
+
+    The elevation follows the facade language of the Polestar headquarters in
+    Torslanda (Bornstein Lyckefors, 2018), written up at /writing/polestar-hq.html:
+    one translucent screen-printed skin instead of a wall, joints in the same white
+    as the panels so the building reads as a single mass, one long ribbon window
+    that ignores the structure behind it, and a black slot under a razor-thin
+    canopy for the way in. Nothing of the building itself is traced; what is
+    borrowed is the method.
+    """
     door_h = FLOOR - OPEN_Y0
     o = []
 
-    # ---- shell ----------------------------------------------------------
-    o.append(f'<path d="M 16 {EAVE} L 500 {APEX} L 984 {EAVE}" stroke="{FG}" stroke-width="2"/>')
-    o.append(f'<path d="M 44 {EAVE + 13} L 500 {APEX + 15} L 956 {EAVE + 13}" '
-             f'stroke="{LINE}" stroke-width="1.1"/>')
-    o.append(f'<path d="M {WALL_X0} {EAVE} L {WALL_X0} {FLOOR} M {WALL_X1} {EAVE} '
-             f'L {WALL_X1} {FLOOR}" stroke="{FG}" stroke-width="1.8"/>')
-    o.append(f'<path d="M {WALL_X0} {EAVE} L {WALL_X1} {EAVE}" stroke="{FG}" stroke-width="1.4"/>')
+    # ---- the mass -------------------------------------------------------
+    # Parapet and coping: flat top, a slab that oversails the skin a little.
+    o.append(f'<rect x="{WALL_X0}" y="{TOP}" width="{WALL_X1 - WALL_X0}" '
+             f'height="{FLOOR - TOP}" fill="{BG}"/>')
+    o.append(f'<rect x="{WALL_X0}" y="{TOP}" width="{WALL_X1 - WALL_X0}" '
+             f'height="{FLOOR - TOP}" fill="url(#g-print)"/>')
+    o.append(f'<path d="M {WALL_X0} {TOP} L {WALL_X0} {FLOOR} M {WALL_X1} {TOP} '
+             f'L {WALL_X1} {FLOOR}" stroke="{FG}" stroke-width="1.3"/>')
+    o.append(f'<rect x="{WALL_X0 - 10}" y="{TOP - 7}" width="{WALL_X1 - WALL_X0 + 20}" '
+             f'height="7" fill="{BG}" stroke="{FG}" stroke-width="1.5"/>')
+
+    # Panel joints: the same white as the panels, so they only just show.
+    for i in range(1, PANELS):
+        x = WALL_X0 + i * (WALL_X1 - WALL_X0) / PANELS
+        o.append(f'<path d="M {x:.0f} {TOP} L {x:.0f} {OPEN_Y0}" stroke="{LINE}" stroke-width=".9"/>')
+        if x < OPEN_X0 or x > OPEN_X1:
+            o.append(f'<path d="M {x:.0f} {OPEN_Y0} L {x:.0f} {FLOOR}" stroke="{LINE}" stroke-width=".9"/>')
+
+    # The ribbon window, one length that pays no attention to the panels behind it.
+    o.append(f'<rect x="{RIB_X0}" y="{RIB_Y0}" width="{RIB_X1 - RIB_X0}" height="{RIB_Y1 - RIB_Y0}" '
+             f'fill="{LINE}" fill-opacity=".32" stroke="{FG}" stroke-width="1.1"/>')
+    for i in range(1, 7):
+        x = RIB_X0 + i * (RIB_X1 - RIB_X0) / 7
+        o.append(f'<path d="M {x:.0f} {RIB_Y0} L {x:.0f} {RIB_Y1}" stroke="{BG}" stroke-width="1.4"/>')
+
+    # The name, small and low, the way a building wears it.
+    o.append(f'<text x="{WALL_X1 - 34}" y="{OPEN_Y0 - 44}" text-anchor="end" class="g-sign">Sereno</text>')
+    o.append(f'<path d="M {WALL_X1 - 58} {OPEN_Y0 - 38} L {WALL_X1 - 34} {OPEN_Y0 - 38}" '
+             f'stroke="{MUTED}" stroke-width="1"/>')
+    o.append(f'<text x="{WALL_X1 - 34}" y="{OPEN_Y0 - 22}" text-anchor="end" class="g-sign g-sign-s">'
+             f'Garage</text>')
+
+    # The opening, and the flat canopy over it.
     o.append(f'<path d="M {OPEN_X0} {OPEN_Y0} L {OPEN_X0} {FLOOR} M {OPEN_X1} {OPEN_Y0} '
-             f'L {OPEN_X1} {FLOOR} M {OPEN_X0} {OPEN_Y0} L {OPEN_X1} {OPEN_Y0}" '
-             f'stroke="{FG}" stroke-width="1.6"/>')
-    o.append(f'<path d="M 470 {EAVE - 42} L 500 {EAVE - 62} L 530 {EAVE - 42} Z" '
-             f'stroke="{LINE}" stroke-width="1.2"/>')
-    o.append(f'<text x="500" y="{OPEN_Y0 - 22}" text-anchor="middle" class="g-sign">GARAGE</text>')
+             f'L {OPEN_X1} {FLOOR}" stroke="{FG}" stroke-width="1.4"/>')
+    o.append(f'<rect x="{OPEN_X0 - 18}" y="{OPEN_Y0 - 6}" width="{OPEN_X1 - OPEN_X0 + 36}" height="6" '
+             f'fill="{FG}" fill-opacity=".82" stroke="none"/>')
     o.append(f'<path d="M 0 {FLOOR} L {W} {FLOOR}" stroke="{FG}" stroke-width="1.4"/>')
 
     # ---- inside ---------------------------------------------------------
-    inner = [f'<path d="M {OPEN_X0 + 16} {OPEN_Y0 + 20} L {OPEN_X1 - 16} {OPEN_Y0 + 20}" '
-             f'stroke="{LINE}" stroke-width="1"/>']
+    # Flat light panels hung over the bay, and an orange line under each.
+    inner = [f'<rect x="{OPEN_X0}" y="{OPEN_Y0}" width="{OPEN_X1 - OPEN_X0}" '
+             f'height="{door_h}" fill="{BG}"/>',
+             f'<path d="M {OPEN_X0} {OPEN_Y0 + 7} L {OPEN_X1} {OPEN_Y0 + 7}" '
+             f'stroke="{LINE}" stroke-width=".9"/>',
+             f'<path d="M {OPEN_X0 + 22} {FLOOR - 9} L {OPEN_X1 - 22} {FLOOR - 9}" '
+             f'stroke="{LINE}" stroke-width=".9"/>']
     for lx in (300, 700):
-        inner.append(f'<path d="M {lx} {OPEN_Y0} L {lx} {OPEN_Y0 + 24}" stroke="{LINE}" stroke-width="1"/>')
-        inner.append(f'<path d="M {lx - 13} {OPEN_Y0 + 36} L {lx - 5} {OPEN_Y0 + 24} '
-                     f'L {lx + 5} {OPEN_Y0 + 24} L {lx + 13} {OPEN_Y0 + 36} Z" '
-                     f'stroke="{FG}" stroke-width="1.2"/>')
-        inner.append(f'<path d="M {lx - 9} {OPEN_Y0 + 41} L {lx + 9} {OPEN_Y0 + 41}" '
-                     f'stroke="{ACCENT}" stroke-width="1.6" stroke-opacity=".65"/>')
+        inner.append(f'<path d="M {lx - 8} {OPEN_Y0} L {lx - 8} {OPEN_Y0 + 26} '
+                     f'M {lx + 8} {OPEN_Y0} L {lx + 8} {OPEN_Y0 + 26}" stroke="{LINE}" stroke-width=".9"/>')
+        inner.append(f'<rect x="{lx - 58}" y="{OPEN_Y0 + 26}" width="116" height="9" '
+                     f'fill="{BG}" stroke="{FG}" stroke-width="1.1"/>')
+        inner.append(f'<path d="M {lx - 52} {OPEN_Y0 + 39} L {lx + 52} {OPEN_Y0 + 39}" '
+                     f'stroke="{ACCENT}" stroke-width="2" stroke-opacity=".6"/>')
     for x, _, shape in STALLS:
         inner.append(f'<g transform="translate({x} {FLOOR}) scale({K})">'
                      + ''.join(shape()) + '</g>')
     o.append('<g clip-path="url(#g-door)"><g class="g-inner">' + ''.join(inner) + '</g>')
 
-    # ---- shutter --------------------------------------------------------
+    # ---- the skin over the opening --------------------------------------
+    # Not a slatted shutter but more of the same printed glass: shut, the building
+    # is one mass and the machines only ghost through it.
     door = [f'<rect x="{OPEN_X0}" y="{OPEN_Y0}" width="{OPEN_X1 - OPEN_X0}" height="{door_h}" '
-            f'fill="{BG}" stroke="{FG}" stroke-width="1.6"/>']
-    for i in range(1, 10):
-        y = OPEN_Y0 + i * door_h / 10
-        door.append(f'<path d="M {OPEN_X0} {y:.1f} L {OPEN_X1} {y:.1f}" stroke="{LINE}" stroke-width="1"/>')
-    for i in range(4):
-        door.append(f'<rect x="{372 + i * 72}" y="{OPEN_Y0 + door_h * 0.2:.0f}" width="48" height="20" '
-                    f'rx="2" stroke="{LINE}" stroke-width="1"/>')
-    door.append(f'<path d="M 468 {FLOOR - 24} L 532 {FLOOR - 24}" stroke="{FG}" stroke-width="2.8"/>')
+            f'fill="{BG}" fill-opacity=".9"/>',
+            f'<rect x="{OPEN_X0}" y="{OPEN_Y0}" width="{OPEN_X1 - OPEN_X0}" height="{door_h}" '
+            f'fill="url(#g-print)" stroke="{FG}" stroke-width="1.4"/>']
+    for i in range(1, PANELS):
+        x = WALL_X0 + i * (WALL_X1 - WALL_X0) / PANELS
+        if OPEN_X0 < x < OPEN_X1:
+            door.append(f'<path d="M {x:.0f} {OPEN_Y0} L {x:.0f} {FLOOR}" '
+                        f'stroke="{LINE}" stroke-width=".9"/>')
+    door.append(f'<path d="M 462 {FLOOR - 15} L 538 {FLOOR - 15}" stroke="{FG}" stroke-width="2.2"/>')
     o.append('<g class="g-door">' + ''.join(door) + '</g></g>')
 
     # ---- labels on the apron -------------------------------------------
@@ -323,10 +368,13 @@ def garage_svg(labels=('Golf GTI', 'S 1000 RR', 'T-MAX 560', 'Monkey 125', 'Tsub
                  f'class="g-label">{name}</text>')
 
     return (f'<svg class="garage" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" '
-            f'role="img" aria-label="차고 선 드로잉. 누르면 셔터가 열리고 안에 세워둔 차와 오토바이가 보입니다." '
+            f'role="img" aria-label="흰 유리를 두른 차고 입면. 누르면 앞면이 올라가고 안에 세워둔 차와 오토바이가 보입니다." '
             f'fill="none" stroke="{FG}" stroke-linejoin="round" stroke-linecap="round">'
             f'<defs><clipPath id="g-door"><rect x="{OPEN_X0}" y="{OPEN_Y0}" '
-            f'width="{OPEN_X1 - OPEN_X0}" height="{door_h}"/></clipPath></defs>'
+            f'width="{OPEN_X1 - OPEN_X0}" height="{door_h}"/></clipPath>'
+            f'<pattern id="g-print" width="11" height="11" patternUnits="userSpaceOnUse">'
+            f'<circle cx="5.5" cy="5.5" r="1.3" fill="{LINE}" fill-opacity=".5" stroke="none"/>'
+            f'</pattern></defs>'
             + ''.join(o) + '</svg>')
 
 
@@ -339,9 +387,10 @@ GARAGE_CSS = f"""
   .garage-btn:focus-visible {{ outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 4px; }}
   .garage {{ display: block; width: 100%; height: auto; overflow: visible; }}
   .garage .g-sign {{
-    font-family: var(--body); font-size: 15px; font-weight: 400; letter-spacing: .34em;
+    font-family: var(--body); font-size: 15px; font-weight: 400; letter-spacing: .02em;
     fill: var(--muted); stroke: none;
   }}
+  .garage .g-sign-s {{ font-size: 13px; }}
   .garage .g-label {{
     font-family: var(--body); font-size: 12px; letter-spacing: .08em; fill: var(--muted);
     stroke: none; opacity: 0; transition: opacity .35s ease .5s;
