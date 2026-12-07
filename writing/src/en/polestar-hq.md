@@ -5,8 +5,6 @@ slug: polestar-hq
 summary: How the ugliest building in Torslanda became the face of Polestar with a single sheet of white glass. Reading The Cube through its architecture and materials.
 translated: auto
 ---
-## Opening
-
 West of Gothenburg, in Torslanda, Volvo factories and office blocks run on without end. Among the grey and brown buildings stands a single white cube. The Polestar headquarters, a building they themselves call The Cube.
 
 It was not built from scratch. It began as a tired concrete office block from the 1980s, a building Volvo Buses once used. Per Bornstein, the architect who took it on, called it "the ugliest building in Torslanda." In October 2018 that building reopened as Polestar's global headquarters, wrapped in white glass.
