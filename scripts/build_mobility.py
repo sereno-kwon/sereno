@@ -12,6 +12,7 @@ Sources
   mobility/img/<slug>-cover.jpg   Photo under the page title (optional).
   mobility/logbook.json   Public 차계부 summary from scripts/summarize_logbook.py (odometer, economy, service).
   writing/index.json      Titles for posts linked through Writing's 관련 이동수단.
+  diary/index.json        Moto Diary posts, listed under the drawing (build_diary.py runs first).
 Style    the <head> of scripts/post_template.html, so the page moves with Writing.
 Output   garage/index.html, and mobility/built.json (slugs of the old per-machine folders, kept so
          that /<slug>/ left over from the previous layout is cleaned up). Generated, do not edit
@@ -45,6 +46,7 @@ def load_json(p, default):
 
 posts_index = {p['slug']: p for p in load_json(ROOT / 'writing/index.json', [])}
 logbook = load_json(MOB / 'logbook.json', {})
+diary_posts = sorted(load_json(ROOT / 'diary/index.json', []), key=lambda p: p.get('date', ''), reverse=True)
 esc = html.escape
 
 PAGE_CSS = """
@@ -112,6 +114,10 @@ PAGE_CSS = """
   .machine .story h3, .machine .log-h { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 400; margin: 0 0 10px; }
   .machine .log { margin-top: 10px; }
   .machine .stats { margin: 10px 0 18px; }
+  .g-posts { padding-block: 64px 0; }
+  .g-posts > h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 400; margin: 0 0 16px; }
+  .g-posts > h2::after { display: none; }
+  .g-posts .garage-more { margin-top: 24px; }
 """ + GARAGE_CSS + """
 </style>
 """
@@ -195,6 +201,23 @@ def logbook_html(slug, indent='    '):
     return (f'{indent}<h3 class="log-h">Logbook</h3>\n' + '\n'.join(parts) + '\n')
 
 
+def diary_list_html():
+    """Moto Diary table of contents: newest first, Korean titles, same list style as /diary/."""
+    rows = []
+    for p in diary_posts:
+        title = (p.get('ko') or {}).get('title') or p['slug']
+        date = p.get('date', '')
+        rows.append(f'      <li><a href="../diary/{esc(p["slug"])}.html">{esc(title)}</a>'
+                    f'<time datetime="{esc(date)}">{esc(ym(date))}</time></li>')
+    if not rows:
+        return '  <p class="garage-more"><a href="../diary/">Moto Diary &gt;</a></p>\n'
+    return ('  <section class="g-posts" aria-labelledby="g-posts-h">\n'
+            '    <h2 id="g-posts-h">Moto Diary</h2>\n'
+            '    <ul class="posts">\n' + '\n'.join(rows) + '\n    </ul>\n'
+            '    <p class="garage-more"><a href="../diary/">Moto Diary &gt;</a></p>\n'
+            '  </section>\n')
+
+
 def render(all_items):
     # Six fixed stalls: hatchback, SUV, sportbike, maxi-scooter, minibike, road bike.
     by_slug = {i['slug']: i['name'] for i in all_items}
@@ -244,8 +267,7 @@ def render(all_items):
     <p class="garage-hint" aria-live="polite">눌러서 열기</p>
   </div>
 
-  <p class="garage-more"><a href="../diary/">Moto Diary &gt;</a></p>
-
+{diary_list_html()}
   <footer>
     <span>© 2026 Sereno</span>
     <span>Seoul, KR</span>
