@@ -26,10 +26,11 @@ RIB_X0, RIB_X1 = 178, 842        # the ribbon window
 RIB_Y0, RIB_Y1 = 152, 184
 
 
-# Real dimensions, so the four stand in true relation to one another.
+# Real dimensions, so the six stand in true relation to one another.
 # One drawing unit = 1/18 of a metre (the Golf is 238 units for its 4,289 mm).
 #
 #   Golf GTI Mk8.5   4,289 x 1,472 mm, wheelbase 2,631, 235/35 R19 (647 mm o.d.)
+#   Volvo XC60 B6    4,708 x 1,658 mm, wheelbase 2,865, 255/40 R20 (712 mm o.d.)
 #   BMW S 1000 RR    2,073 x 1,205 mm, wheelbase 1,457, seat 824, 120/70-17 + 190/55-17
 #   Yamaha T-MAX 560 2,195 x 1,415 mm, wheelbase 1,575, seat 800, 120/70-15 + 160/60-15
 #   Honda Monkey 125 1,710 x 1,030 mm, wheelbase 1,145, seat 775, 120/80-12 + 130/80-12
@@ -94,6 +95,48 @@ def car():
     ]
     for cx in (fw, rw):
         o += wheel(cx, sill, r, spokes=5, disc=0.5, hub=0.2, phase=0.3)
+    return o
+
+
+def suv():
+    """Volvo XC60 B6 Winter Edition. 262 long, 92 tall, wheelbase 159, 20-inch wheels."""
+    r, fw, rw, sill = 20, 53, 212, -20
+    arch = lambda cx: f'L {cx + 25} {sill} C {cx + 25} -62 {cx - 25} -62 {cx - 25} {sill} '
+    o = [
+        # body: upright nose, long bonnet, screen, roof, near-vertical tailgate
+        f'<path d="M 12 {sill} C 6 -24 3 -30 4 -38 '
+        f'C 5 -48 8 -55 16 -58 C 40 -62 70 -64 90 -66 '
+        f'C 104 -80 114 -88 130 -90 L 212 -91 '
+        f'C 226 -90 234 -86 240 -78 C 248 -68 254 -54 257 -42 '
+        f'C 259 -32 258 -26 252 {sill} L 246 {sill} '
+        + arch(rw) + arch(fw) + f'L 12 {sill} Z" stroke="{FG}" stroke-width="1.7"/>',
+        # glasshouse over a high, level waist
+        f'<path d="M 96 -66 C 108 -79 116 -86 131 -88 L 208 -88 '
+        f'C 220 -87 226 -82 230 -74 L 232 -66 Z" stroke="{LINE}" stroke-width="1.2"/>',
+        f'<path d="M 152 -88 L 152 -66" stroke="{FG}" stroke-width="1.3"/>',
+        f'<path d="M 200 -88 L 203 -66" stroke="{LINE}" stroke-width="1"/>',
+        # roof rails
+        f'<path d="M 132 -94 L 210 -95 M 136 -91 L 136 -94 M 206 -91 L 206 -95" '
+        f'stroke="{FG}" stroke-width="1.2"/>',
+        # door shut lines, handles, mirror
+        f'<path d="M 152 -66 L 153 -24 M 203 -66 L 204 -44" stroke="{LINE}" stroke-width="1.1"/>',
+        f'<path d="M 126 -58 L 142 -58 M 178 -58 L 192 -58" stroke="{FG}" stroke-width="1.9"/>',
+        f'<path d="M 98 -66 L 89 -69 L 88 -63 L 96 -62" stroke="{FG}" stroke-width="1.2"/>',
+        # bonnet shut, shoulder, lower cladding
+        f'<path d="M 16 -56 C 40 -60 66 -63 90 -65" stroke="{LINE}" stroke-width="0.8"/>',
+        f'<path d="M 30 -52 C 100 -54 180 -55 252 -52" stroke="{LINE}" stroke-width="0.8"/>',
+        f'<path d="M 78 -27 L 187 -27" stroke="{LINE}" stroke-width="1"/>',
+        f'<path d="M 4 -27 L 14 -25 M 256 -28 L 246 -26" stroke="{LINE}" stroke-width="0.9"/>',
+        # grille slats, wiper
+        f'<path d="M 5 -42 L 14 -44 M 5 -38 L 13 -39 M 5 -34 L 13 -34" '
+        f'stroke="{LINE}" stroke-width="0.8"/>',
+        f'<path d="M 92 -67 L 110 -72" stroke="{LINE}" stroke-width="0.9"/>',
+        # Thor's hammer headlamp, tall tail lamp up the D-pillar
+        f'<path d="M 6 -50 L 26 -53" stroke="{ACCENT}" stroke-width="2.6"/>',
+        f'<path d="M 241 -78 C 248 -68 252 -58 254 -48" stroke="{ACCENT}" stroke-width="2.6"/>',
+    ]
+    for cx in (fw, rw):
+        o += wheel(cx, sill, r, spokes=5, disc=0.5, hub=0.2, phase=0.6)
     return o
 
 
@@ -269,12 +312,12 @@ def roadbike():
 
 
 # stall: (x at the nose, drawn length, scale, shape)
-K = 1.06                      # five of them now have to share the bay
-STALLS = [(110, 238, car), (381, 120, sportbike), (527, 132, maxiscooter),
-          (686, 100, minibike), (811, 93, roadbike)]
+K = 0.78                      # six of them now have to share the bay
+STALLS = [(105, 238, car), (306, 260, suv), (523, 120, sportbike),
+          (632, 132, maxiscooter), (750, 100, minibike), (843, 93, roadbike)]
 
 
-def garage_svg(labels=('Golf GTI', 'S 1000 RR', 'T-MAX 560', 'Monkey 125', 'Tsubasa Crow')):
+def garage_svg(labels=('Golf GTI', 'XC60 Winter Edition', 'S 1000 RR', 'T-MAX 560', 'Monkey 125', 'Tsubasa Crow')):
     """A flat white box under a printed-glass skin, which rolls up to show the bay.
 
     The elevation follows the facade language of the Polestar headquarters in
