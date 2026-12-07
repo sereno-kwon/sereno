@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /sehee/
+
+Sitemap: https://sereno.cc/sitemap.xml

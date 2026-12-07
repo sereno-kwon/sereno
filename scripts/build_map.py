@@ -28,6 +28,8 @@ out = root / 'map'
 data = json.loads((out / 'data.json').read_text(encoding='utf-8'))
 posts_index = {p['slug']: p for p in json.loads((root / 'writing' / 'index.json').read_text(encoding='utf-8'))} if (root / 'writing' / 'index.json').exists() else {}
 head = (root / 'scripts' / 'post_template.html').read_text(encoding='utf-8').split('<body>')[0]
+# The map is noindex, so drop the shared template's canonical/OG/JSON-LD block.
+head = re.sub(r'<link rel="canonical".*?\[\[jsonld\]\]', '', head, flags=re.S)
 ctpl = (root / 'scripts' / 'company_template.html').read_text(encoding='utf-8')
 mtpl = (root / 'scripts' / 'map_template.html').read_text(encoding='utf-8')
 

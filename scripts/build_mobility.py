@@ -207,10 +207,25 @@ def render(all_items):
              for slug, fallback in stalls]
 
     title = 'Garage'
-    desc = '세레노가 타는 것들.'
-    out = head_tpl.replace('[[lang]]', 'ko').replace('[[title]]', esc(title))
-    out = out.replace('<meta name="viewport"',
-                      f'<meta name="description" content="{esc(desc)}">\n<meta name="viewport"', 1)
+    desc = ('세레노가 타는 것들. 골프 GTI, BMW S 1000 RR, 야마하 T-MAX 560, '
+            '혼다 몽키 125, 그리고 츠바사 크로우.')
+    canonical = 'https://sereno.cc/garage/'
+    jsonld = {
+        '@context': 'https://schema.org', '@type': 'CollectionPage',
+        'name': 'Garage · SERENO', 'description': desc, 'inLanguage': 'ko', 'url': canonical,
+        'author': {'@type': 'Person', 'name': 'Sereno', 'url': 'https://sereno.cc'},
+        'about': [{'@type': 'Vehicle', 'name': n} for n in names],
+    }
+    head_fields = {
+        'lang': 'ko', 'title': esc(title), 'canonical': canonical,
+        'description': esc(desc), 'og_title': esc('Garage · SERENO'),
+        'og_type': 'website', 'og_locale': 'ko_KR', 'og_image': '', 'twitter_card': 'summary',
+        'jsonld': '<script type="application/ld+json">'
+                  + json.dumps(jsonld, ensure_ascii=False) + '</script>\n',
+    }
+    out = head_tpl
+    for k, v in head_fields.items():
+        out = out.replace('[[' + k + ']]', v)
     out += PAGE_CSS + accent_css(all_items) + '</head>\n<body>\n'
     out += f"""<div class="wrap">
   <header>
@@ -228,6 +243,8 @@ def render(all_items):
     </button>
     <p class="garage-hint" aria-live="polite">눌러서 열기</p>
   </div>
+
+  <p class="garage-more"><a href="../diary/">Moto Diary &gt;</a></p>
 
   <footer>
     <span>© 2026 Sereno</span>

@@ -15,13 +15,31 @@
 가져온 글은 `writing/src/<슬러그>.md`로 저장되고, `scripts/build_writing.py`가 `writing/index.json`과 글 페이지(`writing/<슬러그>.html`)를 만듭니다.
 본문 이미지는 구글 드라이브 **SERENO Writing** 폴더에 `<슬러그>-<번호>.jpg` 이름으로 넣습니다 (예: `north-europe-1.jpg`). 동기화 때 `scripts/sync_writing_images.py`가 `writing/img/`로 옮기고, 글 본문의 같은 이름 자리에 들어가거나(노션에서 가져온 이미지 자리) 자리가 없으면 글 끝에 순서대로 붙습니다. `writing/src/`와 `writing/img/` 외의 `writing/` 파일은 자동 생성됩니다.
 
+## Moto Diary
+
+타고 다닌 날의 기록. `/diary/`에 있고, 상단 메뉴에는 두지 않고 **`/garage/` 아래 링크로만** 들어갑니다.
+
+원고는 노션 데이터베이스 **Moto Diary**(Machine 페이지)에서 씁니다. Writing과 속성이 같고(제목·날짜·상태·슬러그·요약·언어·원문 슬러그), "탄 것" 릴레이션으로 그날 탄 이동수단을 Mobility에 겁니다. 상태를 **발행**으로 바꾸면 동기화가 `diary/src/<슬러그>.md`로 가져오고, `scripts/build_diary.py`가 페이지를 만듭니다.
+본문 이미지는 `diary/img/<슬러그>-<번호>.jpg`, 자리 표시는 Writing과 같은 `![](img/<슬러그>-<번호>.jpg)`입니다.
+
+Writing과 Moto Diary는 **같은 빌더**(`scripts/build_section.py`)를 씁니다. 섹션마다 다른 것은 그 파일 위쪽 `SECTIONS` 항목(폴더 이름, 라벨, 설명문, 머리말)뿐이고, `build_writing.py`와 `build_diary.py`는 이름만 넘기는 껍데기입니다. 섹션을 하나 더 만들려면 `SECTIONS`에 한 줄 더하면 됩니다.
+
 ## 언어
 
-홈은 KO / EN / JA 전환이 되며, 글도 세 언어로 제공됩니다.
+홈은 KO / EN / JA 전환이 되며, Writing과 Moto Diary 글도 세 언어로 제공됩니다.
 - 한국어 원문: `writing/src/<슬러그>.md`
 - 영어 / 일본어: `writing/src/en/<슬러그>.md`, `writing/src/ja/<슬러그>.md`. 앞머리 `translated: auto`는 동기화 때 자동 번역된 것, `manual`은 노션에서 직접 쓴 번역입니다.
 - 직접 번역을 올리려면 노션 Writing에 페이지를 만들고 "언어"를 EN 또는 JA로, "원문 슬러그"에 원문 글의 슬러그를 적고 상태를 발행으로 바꿉니다. 자동 번역을 대체합니다.
-- 생성 결과: `writing/<슬러그>.html`, `writing/en/…`, `writing/ja/…`, 언어별 목록 `writing/index.html`, `writing/en/index.html`, `writing/ja/index.html`
+- 생성 결과: `writing/<슬러그>.html`, `writing/en/…`, `writing/ja/…`, 언어별 목록 `writing/index.html`, `writing/en/index.html`, `writing/ja/index.html`. Moto Diary도 `diary/` 아래에 같은 모양으로 나옵니다.
+
+## 검색 최적화
+
+글·목록 페이지마다 대표 주소(canonical), 설명, Open Graph·트위터 카드, JSON-LD(BlogPosting / Blog)가 들어갑니다. 본문은 정적 HTML이라 자바스크립트 없이도 한국어 본문이 그대로 보입니다.
+`scripts/build_sitemap.py`가 디스크에 실제로 있는 페이지로 `sitemap.xml`을 쓰고, 세 언어 사이에 hreflang을 걸어줍니다. `robots.txt`도 여기서 나오며 `/sehee/`는 색인에서 뺍니다. `/map/`은 noindex입니다.
+
+## 전체 빌드
+
+`python3 scripts/build_all.py` 하나로 Writing, Moto Diary, Garage, Map, sitemap을 차례로 만듭니다.
 
 ## Mobility
 

@@ -399,6 +399,10 @@ GARAGE_CSS = f"""
   .garage-btn[aria-expanded="true"] .g-door {{ transform: translateY({-(FLOOR - OPEN_Y0) - 2}px); }}
   .garage-btn[aria-expanded="true"] .g-label {{ opacity: 1; }}
   .garage-hint {{ margin: 12px 0 0; font-size: 13px; color: var(--muted); letter-spacing: .02em; }}
+
+  .garage-more {{ margin: 44px 0 0; font-size: 14px; }}
+  .garage-more a {{ color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 2px; }}
+  .garage-more a:hover {{ color: var(--fg); border-color: var(--fg); }}
   @media (prefers-reduced-motion: reduce) {{
     .garage .g-door, .garage .g-label {{ transition: none; }}
   }}

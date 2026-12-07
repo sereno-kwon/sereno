@@ -2,9 +2,20 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="description" content="세레노가 타는 것들.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Garage · SERENO</title>
+<link rel="canonical" href="https://sereno.cc/garage/">
+<meta name="description" content="세레노가 타는 것들. 골프 GTI, BMW S 1000 RR, 야마하 T-MAX 560, 혼다 몽키 125, 그리고 츠바사 크로우.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SERENO">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://sereno.cc/garage/">
+<meta property="og:title" content="Garage · SERENO">
+<meta property="og:description" content="세레노가 타는 것들. 골프 GTI, BMW S 1000 RR, 야마하 T-MAX 560, 혼다 몽키 125, 그리고 츠바사 크로우.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Garage · SERENO">
+<meta name="twitter:description" content="세레노가 타는 것들. 골프 GTI, BMW S 1000 RR, 야마하 T-MAX 560, 혼다 몽키 125, 그리고 츠바사 크로우.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Garage · SERENO", "description": "세레노가 타는 것들. 골프 GTI, BMW S 1000 RR, 야마하 T-MAX 560, 혼다 몽키 125, 그리고 츠바사 크로우.", "inLanguage": "ko", "url": "https://sereno.cc/garage/", "author": {"@type": "Person", "name": "Sereno", "url": "https://sereno.cc"}, "about": [{"@type": "Vehicle", "name": "Golf GTI"}, {"@type": "Vehicle", "name": "S 1000 RR"}, {"@type": "Vehicle", "name": "T-MAX 560"}, {"@type": "Vehicle", "name": "Monkey 125"}, {"@type": "Vehicle", "name": "Tsubasa Crow"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
 <style>
@@ -261,6 +272,10 @@
   .garage-btn[aria-expanded="true"] .g-door { transform: translateY(-222px); }
   .garage-btn[aria-expanded="true"] .g-label { opacity: 1; }
   .garage-hint { margin: 12px 0 0; font-size: 13px; color: var(--muted); letter-spacing: .02em; }
+
+  .garage-more { margin: 44px 0 0; font-size: 14px; }
+  .garage-more a { color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+  .garage-more a:hover { color: var(--fg); border-color: var(--fg); }
   @media (prefers-reduced-motion: reduce) {
     .garage .g-door, .garage .g-label { transition: none; }
   }
@@ -306,6 +321,8 @@
     </button>
     <p class="garage-hint" aria-live="polite">눌러서 열기</p>
   </div>
+
+  <p class="garage-more"><a href="../diary/">Moto Diary &gt;</a></p>
 
   <footer>
     <span>© 2026 Sereno</span>
