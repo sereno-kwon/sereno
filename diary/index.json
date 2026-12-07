@@ -16,5 +16,23 @@
       "summary": "試行錯誤なく磨かれてきたハッチバック、ゴルフGTI 8.5のCピラーとクラブスポーツのスポイラーについて。",
       "translated": "auto"
     }
+  },
+  {
+    "slug": "monkey-125-engine",
+    "date": "2026-12-07",
+    "ko": {
+      "title": "정직한 125cc",
+      "summary": "롱스트로크 125cc 단기통, 부족함이 만드는 조작의 재미. 혼다 몽키 125의 엔진에 대하여."
+    },
+    "en": {
+      "title": "An honest 125cc",
+      "summary": "A long-stroke 125cc single, and the pleasure of control that comes from having a little less. On the engine of the Honda Monkey 125.",
+      "translated": "auto"
+    },
+    "ja": {
+      "title": "正直な125cc",
+      "summary": "ロングストロークの125cc単気筒、足りなさが生む操る楽しさ。ホンダ・モンキー125のエンジンについて。",
+      "translated": "auto"
+    }
   }
 ]
