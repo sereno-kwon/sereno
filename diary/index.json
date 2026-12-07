@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "slug": "gti-c-pillar",
+    "date": "2026-12-07",
+    "ko": {
+      "title": "활시위를 당긴 C필러",
+      "summary": "시행착오 없이 다듬어 온 해치백, 골프 GTI 8.5의 C필러와 클럽스포츠 스포일러에 대하여."
+    },
+    "en": {
+      "title": "A C-pillar drawn like a bowstring",
+      "summary": "A hatchback refined without trial and error. On the C-pillar of the Golf GTI 8.5 and its Clubsport spoiler.",
+      "translated": "auto"
+    },
+    "ja": {
+      "title": "弓を引き絞ったCピラー",
+      "summary": "試行錯誤なく磨かれてきたハッチバック、ゴルフGTI 8.5のCピラーとクラブスポーツのスポイラーについて。",
+      "translated": "auto"
+    }
+  }
+]

@@ -102,12 +102,12 @@ def build(key):
         used = set()
 
         def _ph(m):
-            n = int(m.group(1))
+            alt, n = m.group(1), int(m.group(2))
             if n in imgs:
                 used.add(n)
-                return f'![]({prefix}img/{imgs[n]})'
+                return f'![{alt}]({prefix}img/{imgs[n]})'
             return ''
-        body = re.sub(rf'!\[[^\]]*\]\((?:\.\./)?img/{re.escape(slug)}-(\d+)[^)]*\)', _ph, body)
+        body = re.sub(rf'!\[([^\]]*)\]\((?:\.\./)?img/{re.escape(slug)}-(\d+)[^)]*\)', _ph, body)
         extra = [imgs[n] for n in sorted(imgs) if n not in used]
         if extra:
             body = body.rstrip() + '\n\n' + '\n\n'.join(f'![]({prefix}img/{n})' for n in extra) + '\n'
