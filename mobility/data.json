@@ -217,6 +217,47 @@
       "order": 6,
       "notion": "404ee7486ef88198ab81fb83248c93b3",
       "edited": "2026-10-25T13:09:25.830Z"
+    },
+    {
+      "slug": "xc60",
+      "name": "XC60 Winter Edition",
+      "maker": "Volvo",
+      "kind": "자동차",
+      "tagline": "Volvo · B6 AWD · Crystal White Pearl",
+      "accent": "#3e5a74",
+      "accent_dark": "#8fb0cc",
+      "lede": "눈 오는 날에도 망설이지 않고 나서게 해주는 차. 짐을 싣고, 사람을 태우고, 멀리 간다.",
+      "specs": [
+        [
+          "세대",
+          "2세대 (SPA 플랫폼)"
+        ],
+        [
+          "엔진",
+          "B6 2.0 직렬 4기통 터보 마일드 하이브리드"
+        ],
+        [
+          "출력",
+          "300마력 · 42.8kg·m"
+        ],
+        [
+          "구동",
+          "AWD · 에어 서스펜션"
+        ],
+        [
+          "휠",
+          "20인치 블랙 다이아몬드 컷"
+        ],
+        [
+          "색상",
+          "Crystal White Pearl"
+        ]
+      ],
+      "posts": [],
+      "swatch": "#f2f1ec",
+      "order": 7,
+      "notion": "42fee7486ef8812886ecf8ebaffeed3b",
+      "edited": "2026-12-07T11:20:00.000Z"
     }
   ]
 }

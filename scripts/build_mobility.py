@@ -28,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import markdown  # pip install markdown
 
-from garage_svg import GARAGE_CSS, garage_svg
+from garage_svg import GARAGE_CSS, STALLS, garage_svg
 
 ROOT = Path(__file__).resolve().parent.parent
 MOB = ROOT / 'mobility'
@@ -196,9 +196,9 @@ def logbook_html(slug, indent='    '):
 
 
 def render(all_items):
-    # Five fixed stalls: hatchback, sportbike, maxi-scooter, minibike, road bike.
+    # Six fixed stalls: hatchback, SUV, sportbike, maxi-scooter, minibike, road bike.
     by_slug = {i['slug']: i['name'] for i in all_items}
-    stalls = [('gti', 'Golf GTI'), ('s1000rr', 'S 1000 RR'),
+    stalls = [('gti', 'Golf GTI'), ('xc60', 'XC60 Winter Edition'), ('s1000rr', 'S 1000 RR'),
               ('tmax', 'T-MAX 560'), ('monkey', 'Monkey 125'),
               ('tsubasa', 'Tsubasa Crow')]
     # Notion holds the brand name for some of these; keep the model name where the
@@ -207,7 +207,7 @@ def render(all_items):
              for slug, fallback in stalls]
 
     title = 'Garage'
-    desc = ('세레노가 타는 것들. 골프 GTI, BMW S 1000 RR, 야마하 T-MAX 560, '
+    desc = ('세레노가 타는 것들. 골프 GTI, 볼보 XC60 윈터 에디션, BMW S 1000 RR, 야마하 T-MAX 560, '
             '혼다 몽키 125, 그리고 츠바사 크로우.')
     canonical = 'https://sereno.cc/garage/'
     jsonld = {
@@ -274,7 +274,7 @@ RESERVED = {'writing', 'photos', 'map', 'scripts', 'mobility', 'arario', 'sehee'
 GARAGE = ROOT / 'garage'
 GARAGE.mkdir(exist_ok=True)
 (GARAGE / 'index.html').write_text(render(items), encoding='utf-8')
-print('built /garage/ with', len(items), 'machines in data,', 5, 'drawn')
+print('built /garage/ with', len(items), 'machines in data,', len(STALLS), 'drawn')
 
 # Clean up the per-machine folders left over from the previous layout.
 built_file = MOB / 'built.json'
