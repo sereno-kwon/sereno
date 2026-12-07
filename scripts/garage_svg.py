@@ -15,14 +15,14 @@ import math
 FG, LINE, MUTED, BG, ACCENT = (
     'var(--fg)', 'var(--line)', 'var(--muted)', 'var(--bg)', 'var(--accent)')
 
-W, H = 1000, 540
+W, H = 1020, 540   # the mass is centred on 510, so the two piers come out equal
 FLOOR = 470                      # where the machines stand
 OPEN_X0, OPEN_X1 = 90, 930       # doorway
 OPEN_Y0 = 250
-WALL_X0, WALL_X1 = 50, 950
+WALL_X0, WALL_X1 = 50, 970       # 40 of pier either side of the opening
 TOP = 94                         # parapet; the roof is flat
 PANELS = 15                      # glass panels across the elevation
-RIB_X0, RIB_X1 = 168, 832        # the ribbon window
+RIB_X0, RIB_X1 = 178, 842        # the ribbon window
 RIB_Y0, RIB_Y1 = 152, 184
 
 
@@ -335,7 +335,7 @@ def garage_svg(labels=('Golf GTI', 'S 1000 RR', 'T-MAX 560', 'Monkey 125', 'Tsub
              f'stroke="{LINE}" stroke-width=".9"/>',
              f'<path d="M {OPEN_X0 + 22} {FLOOR - 9} L {OPEN_X1 - 22} {FLOOR - 9}" '
              f'stroke="{LINE}" stroke-width=".9"/>']
-    for lx in (300, 700):
+    for lx in (310, 710):
         inner.append(f'<path d="M {lx - 8} {OPEN_Y0} L {lx - 8} {OPEN_Y0 + 26} '
                      f'M {lx + 8} {OPEN_Y0} L {lx + 8} {OPEN_Y0 + 26}" stroke="{LINE}" stroke-width=".9"/>')
         inner.append(f'<rect x="{lx - 58}" y="{OPEN_Y0 + 26}" width="116" height="9" '
@@ -359,7 +359,7 @@ def garage_svg(labels=('Golf GTI', 'S 1000 RR', 'T-MAX 560', 'Monkey 125', 'Tsub
         if OPEN_X0 < x < OPEN_X1:
             door.append(f'<path d="M {x:.0f} {OPEN_Y0} L {x:.0f} {FLOOR}" '
                         f'stroke="{LINE}" stroke-width=".9"/>')
-    door.append(f'<path d="M 462 {FLOOR - 15} L 538 {FLOOR - 15}" stroke="{FG}" stroke-width="2.2"/>')
+    door.append(f'<path d="M 472 {FLOOR - 15} L 548 {FLOOR - 15}" stroke="{FG}" stroke-width="2.2"/>')
     o.append('<g class="g-door">' + ''.join(door) + '</g></g>')
 
     # ---- labels on the apron -------------------------------------------
