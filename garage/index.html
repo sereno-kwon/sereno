@@ -251,6 +251,10 @@
   .machine .story h3, .machine .log-h { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 400; margin: 0 0 10px; }
   .machine .log { margin-top: 10px; }
   .machine .stats { margin: 10px 0 18px; }
+  .g-posts { padding-block: 64px 0; }
+  .g-posts > h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 400; margin: 0 0 16px; }
+  .g-posts > h2::after { display: none; }
+  .g-posts .garage-more { margin-top: 24px; }
 
   .garage-wrap { padding-block: 28px 0; }
   .garage-btn {
@@ -325,7 +329,14 @@
     <p class="garage-hint" aria-live="polite">눌러서 열기</p>
   </div>
 
-  <p class="garage-more"><a href="../diary/">Moto Diary &gt;</a></p>
+  <section class="g-posts" aria-labelledby="g-posts-h">
+    <h2 id="g-posts-h">Moto Diary</h2>
+    <ul class="posts">
+      <li><a href="../diary/gti-c-pillar.html">활시위를 당긴 C필러</a><time datetime="2026-12-07">2026.12</time></li>
+      <li><a href="../diary/monkey-125-engine.html">정직한 125cc</a><time datetime="2026-12-07">2026.12</time></li>
+    </ul>
+    <p class="garage-more"><a href="../diary/">Moto Diary &gt;</a></p>
+  </section>
 
   <footer>
     <span>© 2026 Sereno</span>
