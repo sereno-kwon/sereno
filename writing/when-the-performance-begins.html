@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>공연이 시작되는 순간 · SERENO</title>
+<link rel="canonical" href="https://sereno.cc/writing/when-the-performance-begins.html">
+<meta name="description" content="코로나 직전의 베네치아에서 예술의전당까지. 운명에 몸을 실은 사람들과 그들을 기다리는 마음에 대하여.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SERENO">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://sereno.cc/writing/when-the-performance-begins.html">
+<meta property="og:title" content="공연이 시작되는 순간">
+<meta property="og:description" content="코로나 직전의 베네치아에서 예술의전당까지. 운명에 몸을 실은 사람들과 그들을 기다리는 마음에 대하여.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="공연이 시작되는 순간">
+<meta name="twitter:description" content="코로나 직전의 베네치아에서 예술의전당까지. 운명에 몸을 실은 사람들과 그들을 기다리는 마음에 대하여.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "공연이 시작되는 순간", "description": "코로나 직전의 베네치아에서 예술의전당까지. 운명에 몸을 실은 사람들과 그들을 기다리는 마음에 대하여.", "inLanguage": "ko", "datePublished": "2026-12-17", "url": "https://sereno.cc/writing/when-the-performance-begins.html", "author": {"@type": "Person", "name": "Sereno", "url": "https://sereno.cc"}, "publisher": {"@type": "Person", "name": "Sereno", "url": "https://sereno.cc"}, "mainEntityOfPage": "https://sereno.cc/writing/when-the-performance-begins.html", "isPartOf": {"@type": "Blog", "name": "Writing", "url": "https://sereno.cc/writing/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+  /* S-Core Dream (에스코어 드림): 3 Light / 4 Regular / 5 Medium */
+  @font-face { font-family: "S-CoreDream"; font-weight: 300; font-display: swap; src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-3Light.woff") format("woff"); }
+  @font-face { font-family: "S-CoreDream"; font-weight: 400; font-display: swap; src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-4Regular.woff") format("woff"); }
+  @font-face { font-family: "S-CoreDream"; font-weight: 500; font-display: swap; src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-5Medium.woff") format("woff"); }
+
+  /* Layout: one quiet left-aligned column, 620px wide, sections separated by air rather than rules.
+     The only bold move is the wordmark: a large light Cormorant "SERENO" set tight against a tiny mono eyebrow. */
+  :root {
+    --bg: #f6f6f4;
+    --fg: #1c1d21;
+    --muted: #6d6f78;
+    --line: #dcdcd8;
+    --accent: #8b2635;
+    --hl: #f1e2b3;
+    --display: "Cormorant Garamond", "Noto Serif KR", Georgia, serif;
+    --body: "S-CoreDream", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+    --mono: "S-CoreDream", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141518; --fg: #e6e5e0; --muted: #8e9099; --line: #2b2c31; --accent: #d26a78; --hl: #4a3c17; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141518; --fg: #e6e5e0; --muted: #8e9099; --line: #2b2c31; --accent: #d26a78; --hl: #4a3c17; color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--body);
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+    padding-inline: 20px;
+    padding-block: 0;
+  }
+  a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); transition: border-color .2s; }
+  a:hover, a:focus-visible { border-color: var(--accent); outline: none; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-color: transparent; }
+
+  .wrap { max-width: 620px; margin: 0 auto; }
+
+  header {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+    padding-block: 18px 12px;
+    background: var(--bg);
+    border-bottom: 1px solid transparent;
+    transition: border-color .25s;
+  }
+  header.scrolled { border-bottom-color: var(--line); }
+  @media (min-width: 700px) {
+    header { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 24px; row-gap: 2px; align-items: baseline; }
+    .mark { grid-column: 1; grid-row: 1; }
+    nav { grid-column: 2; grid-row: 1; justify-self: end; max-width: 100%; }
+    .lang { grid-column: 1; grid-row: 2; }
+  }
+  .mark { font-family: var(--display); font-size: 20px; letter-spacing: .08em; color: var(--fg); border: 0; flex: none; }
+  nav { position: relative; display: flex; gap: 16px; min-width: 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  nav::-webkit-scrollbar { display: none; }
+  @media (max-width: 699px) { nav { -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); padding-inline: 4px; } }
+  nav a {
+    font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border: 0; white-space: nowrap;
+    padding-bottom: 6px; position: relative; transition: color .2s;
+  }
+  nav a::after {
+    content: ""; position: absolute; left: 0; bottom: 0; width: 18px; height: 1px;
+    background: var(--fg); transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+  }
+  nav a:hover { color: var(--fg); }
+  nav a.active { color: var(--fg); }
+  nav a.active::after { transform: scaleX(1); }
+    .lang { display: flex; align-items: baseline; gap: 8px; flex: none; }
+  .lang .sep { font-size: 11px; color: var(--muted); opacity: .5; padding-bottom: 6px; }
+  .lang a { border: 0; font-family: var(--body); font-weight: 300; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-bottom: 6px; }
+  .lang a.active { color: var(--fg); }
+  .lang a.missing { opacity: .4; }
+  .lang a:hover { color: var(--fg); }
+  @media (max-width: 480px) {
+    body { font-size: 15px; }
+    header { padding-block: 14px 10px; }
+    nav { gap: 16px; }
+    .auto-note { font-size: 12px; color: var(--muted); letter-spacing: .02em; margin: 0 0 24px; }
+    .hero { padding-block: 56px 48px; }
+    section { padding-block: 0 56px; }
+  }
+
+  .hero { padding-block: 92px 72px; }
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; color: var(--muted); margin: 0 0 6px; }
+  h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(44px, 9vw, 68px);
+    line-height: .95;
+    letter-spacing: -.01em;
+    margin: 0 0 10px;
+    text-wrap: balance;
+  }
+  .tagline { font-size: 14px; letter-spacing: .12em; color: var(--muted); margin: 0 0 30px; }
+  .lede { font-size: 18px; max-width: 40ch; margin: 0; }
+
+  section { padding-block: 0 72px; }
+  h2 {
+    font-family: var(--mono); font-weight: 400; font-size: 12px; letter-spacing: .14em;
+    color: var(--muted); text-transform: uppercase; margin: 0 0 22px;
+  }
+  h2::after { content: ""; display: block; width: 28px; height: 1px; background: var(--fg); opacity: .55; margin-top: 12px; }
+  p { margin: 0 0 1.2em; max-width: 62ch; }
+  p:last-child { margin-bottom: 0; }
+  em { font-style: normal; font-weight: 400; }
+  mark { background: linear-gradient(transparent 45%, var(--hl) 45%, var(--hl) 92%, transparent 92%); color: inherit; font-weight: 400; padding-inline: 2px; }
+
+  .channels { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .channels li {
+    display: grid; grid-template-columns: 9.5em 1fr; gap: 16px;
+    padding-block: 14px; border-bottom: 1px solid var(--line);
+  }
+  .channels b { font-weight: 400; }
+  .channels b a { border-bottom: 1px solid var(--line); }
+  .channels b a:hover { color: var(--accent); border-color: var(--accent); }
+  .channels span { color: var(--muted); min-width: 0; }
+  @media (max-width: 440px) { .channels li { grid-template-columns: 1fr; gap: 2px; } }
+
+
+  .plain { list-style: none; margin: 0; padding: 0; }
+  .plain li { padding-block: 4px; }
+  .plain .note { color: var(--muted); }
+
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .gallery figure { margin: 0; min-width: 0; }
+  .gallery a { border: 0; display: block; }
+  .gallery img { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; background: var(--line); }
+  .gallery figcaption { font-size: 12px; color: var(--muted); margin-top: 8px; letter-spacing: .02em; }
+  @media (max-width: 440px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+
+  .posts { list-style: none; margin: 0; padding: 0; }
+  .posts li {
+    display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: baseline;
+    padding-block: 12px; border-bottom: 1px solid var(--line);
+  }
+  .posts li:first-child { border-top: 1px solid var(--line); }
+  .posts a { border: 0; font-weight: 400; min-width: 0; }
+  .posts a:hover { color: var(--accent); }
+  .posts time { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sample { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 12px; letter-spacing: .04em; }
+
+  .contact { font-family: var(--mono); font-size: 14px; list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .contact span { color: var(--muted); display: inline-block; width: 7em; }
+  .contact a { border: 0; }
+  .contact a:hover { color: var(--accent); }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding-block: 24px 48px;
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero { animation: rise .7s ease-out both; }
+    @keyframes rise { from { opacity: .001; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  }
+</style>
+</head>
+<body>
+<style>
+  .post { padding-block: 56px 72px; }
+  .post .eyebrow { margin-bottom: 14px; }
+  .post h1 { font-family: var(--body); font-weight: 400; font-size: 30px; line-height: 1.35; letter-spacing: -.01em; margin: 0 0 10px; }
+  .post .summary { color: var(--muted); margin: 0 0 40px; }
+  .post .body p { max-width: 62ch; }
+  .post .body h2 { font-family: var(--body); font-size: 17px; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--fg); margin: 40px 0 12px; }
+  .post .body h2::after { display: none; }
+  .post .body img { display: block; max-width: 100%; height: auto; margin: 28px 0; }
+  .post .body blockquote { margin: 24px 0; padding-left: 16px; border-left: 1px solid var(--line); color: var(--muted); }
+  .post .body ul, .post .body ol { padding-left: 1.2em; }
+  .post .body a { border-bottom: 1px solid var(--line); }
+  .pager { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); padding-top: 20px; font-size: 14px; }
+  .pager a { border: 0; color: var(--muted); } .pager a:hover { color: var(--fg); }
+</style>
+
+<div class="wrap">
+  <header>
+    <a class="mark" href="../index.html">SERENO</a>
+    <nav><a href="index.html">Writing</a></nav>
+    <div class="lang" role="group" aria-label="Language"><a href="when-the-performance-begins.html" class="active">KO</a><span class="sep">/</span><a href="en/when-the-performance-begins.html" class="">EN</a><span class="sep">/</span><a href="ja/when-the-performance-begins.html" class="">JA</a></div>
+  </header>
+  <article class="post">
+    <p class="eyebrow">2026.12.17</p>
+    <h1>공연이 시작되는 순간</h1>
+    <p class="summary">코로나 직전의 베네치아에서 예술의전당까지. 운명에 몸을 실은 사람들과 그들을 기다리는 마음에 대하여.</p>
+    <div class="body">
+<p>문득 코로나가 오기 바로 전의 베네치아 여행이 머릿속을 스쳐 지나갔습니다. 일주일하고도 이틀의 시간이었습니다. 동생의 배려 덕분에 한 도시에 오래 머물며 도시 자체를 음미할 수 있었죠. 시간이 많이 흘렀는데도 선명하게 남아 있는 순간들이 있습니다. 소로를 따라 걷다 우연히 마주치는 작은 광장과 그 한가운데 놓인 우물, 바닷바람과 함께 운하를 따라 번지던 깊은 노을빛, 그리고 바닷길을 염주처럼 수놓던 바포레토까지. 사람들은 베네치아를 물의 도시라고 부르지만, 그곳에 사는 사람들은 이곳을 바다의 도시라고 말합니다.</p>
+<p>바다 위의 도시. 르네상스 시대 베네치아의 인구는 20만이 채 되지 않았습니다. 지금의 서울 서초구보다도 적은 인구로 베네치아는 동지중해의 여왕 자리에 올랐습니다. 그 과정을 따라가다 보면 마치 한 인간의 흥망성쇠를 보는 것 같아서, 작은 동정심이 생길 정도입니다.</p>
+<p>이 인구가 먹고살기 위해서는 무다(muda)라는 국가 선단 제도 아래 모인 뱃사람들이 아드리아해와 코르푸섬을 지나 크레타섬을 거쳐 알렉산드리아에 닿아야 했습니다. 베네치아 역사의 묘미는 목줄과도 같은 아드리아해와 이 무역 항로를 지켜내려는 진정성에서 시작됩니다. 베네치아의 상인들은 후추와 향신료, 그리고 흑해의 노예를 싣고 다시 베네치아로 돌아왔습니다. 이 작은 도시를 견고하게 지켜내기 위해서.</p>
+<p>여행자에게 도시는 낭만 그 자체지만, 바다 위의 베네치아인들에게 도시는 현실이었습니다. 여행자는 바다 위에 왜 도시가 있는지 묻지 않습니다. 서로마 제국의 붕괴, 이민족의 침입, 그리고 바다라는 마지막 도피처. 이 맥락을 알고 팔라초 두칼레를 찾으면, 연민과 경외의 마음으로 도시 곧곳에 담긴 디테일을 편애하게 됩니다.</p>
+<p>제게 베네치아 여행의 알파와 오메가는 팔라초 두칼레의 내부입니다. 내부에 비하면 외관이 오히려 담담하게 느껴질 만큼, 안은 화려함의 극치를 달립니다. 그것이 그들의 민족성이라고 생각합니다. 적을 만들지 않아야 했던 숙명, 겸손하지만 견고한 태도. 베네치아인은 '신념'으로 뭉친 사람들이었고, 그 신념은 그들이 처한 운명을 향해 있었습니다.</p>
+<p>클래식이라는 장르는 베네치아와 참 닮았습니다. 연주자들은 스스로 운명을 고르기보다 운명에 의해 선택됩니다. 운명이라는 열차는 시간이 흐를수록 빨라지기에, 그 열차에서 뛰어내리려면 그동안 쌓아온 모든 것을 내던져야 합니다. 예술의전당. 이 무대에 선 사람들은 그 운명을 받아들이고, 운명에 몸을 실은 사람들입니다. 목적지가 어디인지는 알 수 없지만, 그들은 운명과 생존의 경계에서 아름다움을 좇습니다. 그래서 그들의 연주는 때로 형이하학적입니다.</p>
+<p>리알토 다리 위에 서서 먼 물길을 바라보면, 항구로 들어오는 뱃머리가 그려집니다. 연주자를 기다리는 마음은 아마 리알토 다리 위의 연인, 혹은 아내의 심정일 겁니다. 운명에 의해 뱃사람이 된 남편을 기다리는 마음. 슈만이든 드뷔시든 바흐든, 그 디테일을 이해하는 마음은 연주자에 대한 연민과 운명에 대한 경외에서 시작됩니다.</p>
+<p>음악은 결국 감정의 청각화입니다.</p>
+<p>감정이 깊어질수록,<br />
+그 감정을 나만의 메타포와 이어갈수록<br />
+음악은 시가 되기도 하고, 때로는 소설이 되기도 합니다.</p>
+    </div>
+  </article>
+  <nav class="pager">
+    <span><a href="polestar-hq.html">← 회색 콘크리트를 감싼 흰 유리 한 장</a></span>
+    <span><a href="annunciation.html">수태고지에 대해서 →</a></span>
+  </nav>
+  <footer>
+    <span>© 2026 Sereno</span>
+    <span>Seoul, KR</span>
+  </footer>
+</div>
+<script>
+  // 언어 링크를 누르면 홈에서도 같은 언어가 유지되도록 저장
+  document.querySelectorAll('.lang a').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('sereno-lang', a.textContent.toLowerCase()); } catch (e) {} }));
+</script>
+</body>
+</html>

@@ -1,5 +1,77 @@
 [
   {
+    "slug": "imagining-harpsichord",
+    "date": "2026-12-17",
+    "ko": {
+      "title": "하프시코드를 상상하다",
+      "summary": "오정웅 하프시코디스트의 공연에서 만난 부제 '하프시코드를 상상하다'. 이해는 추종이 아니라 경험과 재해석에서 시작됩니다."
+    },
+    "en": {
+      "title": "Imagining the Harpsichord",
+      "summary": "The subtitle I met at a performance by harpsichordist Jungwoong Oh: 'Imagining the Harpsichord'. Understanding begins not in imitation but in experience and reinterpretation.",
+      "translated": "auto"
+    },
+    "ja": {
+      "title": "ハープシコードを想像する",
+      "summary": "オ・ジョンウン(Jungwoong Oh)さんの公演で出会った副題「ハープシコードを想像する」。理解は追従ではなく、経験と再解釈から始まります。",
+      "translated": "auto"
+    }
+  },
+  {
+    "slug": "good-brand-sensibility",
+    "date": "2026-12-17",
+    "ko": {
+      "title": "좋은 브랜드가 주는 감도",
+      "summary": "좋은 브랜드는 삶의 감도를 높입니다. 그 감도는 스스로를 향한 관찰과 애정에서 시작되고, 바스티온에서는 성장하는 청년의 모습으로 다가옵니다."
+    },
+    "en": {
+      "title": "The Sensibility a Good Brand Gives",
+      "summary": "A good brand raises the sensibility of a life. That sensibility begins in observing and caring for oneself, and at Bastion it comes across as a young person growing up.",
+      "translated": "auto"
+    },
+    "ja": {
+      "title": "良いブランドがもたらす感度",
+      "summary": "良いブランドは暮らしの感度を高めます。その感度は自分自身への観察と愛情から始まり、バスティオンでは成長していく青年の姿として現れます。",
+      "translated": "auto"
+    }
+  },
+  {
+    "slug": "annunciation",
+    "date": "2026-12-17",
+    "ko": {
+      "title": "수태고지에 대해서",
+      "summary": "비버의 수태고지에서 레오나르도 다빈치와 카라바조, 거트 현과 로마까지. 바로크의 겸손함 뒤에 숨은 화려함에 대하여."
+    },
+    "en": {
+      "title": "On the Annunciation",
+      "summary": "From Biber's Annunciation to Leonardo da Vinci and Caravaggio, gut strings and Rome. On the splendor hidden behind the humility of the Baroque.",
+      "translated": "auto"
+    },
+    "ja": {
+      "title": "受胎告知について",
+      "summary": "ビーバーの受胎告知から、レオナルド・ダ・ヴィンチとカラヴァッジョ、ガット弦とローマまで。バロックの謙虚さの裏に隠れた華やかさについて。",
+      "translated": "auto"
+    }
+  },
+  {
+    "slug": "when-the-performance-begins",
+    "date": "2026-12-17",
+    "ko": {
+      "title": "공연이 시작되는 순간",
+      "summary": "코로나 직전의 베네치아에서 예술의전당까지. 운명에 몸을 실은 사람들과 그들을 기다리는 마음에 대하여."
+    },
+    "en": {
+      "title": "The Moment the Performance Begins",
+      "summary": "From Venice just before the pandemic to the Seoul Arts Center. On the people who entrust themselves to fate, and the hearts that wait for them.",
+      "translated": "auto"
+    },
+    "ja": {
+      "title": "公演が始まる瞬間",
+      "summary": "コロナ直前のヴェネツィアから芸術の殿堂まで。運命に身を任せた人々と、彼らを待つ心について。",
+      "translated": "auto"
+    }
+  },
+  {
     "slug": "polestar-hq",
     "date": "2026-12-07",
     "ko": {
