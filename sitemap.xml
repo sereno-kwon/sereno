@@ -3,13 +3,13 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://sereno.cc/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://sereno.cc/garage/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -19,7 +19,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://sereno.cc/writing/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://sereno.cc/writing/ja/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sereno.cc/writing/"/>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -29,7 +29,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://sereno.cc/writing/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://sereno.cc/writing/ja/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sereno.cc/writing/"/>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -39,9 +39,129 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://sereno.cc/writing/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://sereno.cc/writing/ja/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sereno.cc/writing/"/>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sereno.cc/writing/imagining-harpsichord.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sereno.cc/writing/imagining-harpsichord.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sereno.cc/writing/en/imagining-harpsichord.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sereno.cc/writing/ja/imagining-harpsichord.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sereno.cc/writing/imagining-harpsichord.html"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sereno.cc/writing/en/imagining-harpsichord.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sereno.cc/writing/imagining-harpsichord.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sereno.cc/writing/en/imagining-harpsichord.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sereno.cc/writing/ja/imagining-harpsichord.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sereno.cc/writing/imagining-harpsichord.html"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sereno.cc/writing/ja/imagining-harpsichord.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sereno.cc/writing/imagining-harpsichord.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sereno.cc/writing/en/imagining-harpsichord.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sereno.cc/writing/ja/imagining-harpsichord.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sereno.cc/writing/imagining-harpsichord.html"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sereno.cc/writing/good-brand-sensibility.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sereno.cc/writing/good-brand-sensibility.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sereno.cc/writing/en/good-brand-sensibility.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sereno.cc/writing/ja/good-brand-sensibility.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sereno.cc/writing/good-brand-sensibility.html"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sereno.cc/writing/en/good-brand-sensibility.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sereno.cc/writing/good-brand-sensibility.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sereno.cc/writing/en/good-brand-sensibility.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sereno.cc/writing/ja/good-brand-sensibility.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sereno.cc/writing/good-brand-sensibility.html"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sereno.cc/writing/ja/good-brand-sensibility.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sereno.cc/writing/good-brand-sensibility.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sereno.cc/writing/en/good-brand-sensibility.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sereno.cc/writing/ja/good-brand-sensibility.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sereno.cc/writing/good-brand-sensibility.html"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sereno.cc/writing/annunciation.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sereno.cc/writing/annunciation.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sereno.cc/writing/en/annunciation.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sereno.cc/writing/ja/annunciation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sereno.cc/writing/annunciation.html"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sereno.cc/writing/en/annunciation.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sereno.cc/writing/annunciation.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sereno.cc/writing/en/annunciation.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sereno.cc/writing/ja/annunciation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sereno.cc/writing/annunciation.html"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sereno.cc/writing/ja/annunciation.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sereno.cc/writing/annunciation.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sereno.cc/writing/en/annunciation.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sereno.cc/writing/ja/annunciation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sereno.cc/writing/annunciation.html"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sereno.cc/writing/when-the-performance-begins.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sereno.cc/writing/when-the-performance-begins.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sereno.cc/writing/en/when-the-performance-begins.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sereno.cc/writing/ja/when-the-performance-begins.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sereno.cc/writing/when-the-performance-begins.html"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sereno.cc/writing/en/when-the-performance-begins.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sereno.cc/writing/when-the-performance-begins.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sereno.cc/writing/en/when-the-performance-begins.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sereno.cc/writing/ja/when-the-performance-begins.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sereno.cc/writing/when-the-performance-begins.html"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sereno.cc/writing/ja/when-the-performance-begins.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sereno.cc/writing/when-the-performance-begins.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sereno.cc/writing/en/when-the-performance-begins.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sereno.cc/writing/ja/when-the-performance-begins.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sereno.cc/writing/when-the-performance-begins.html"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://sereno.cc/writing/polestar-hq.html</loc>
@@ -379,7 +499,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://sereno.cc/diary/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://sereno.cc/diary/ja/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sereno.cc/diary/"/>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -389,7 +509,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://sereno.cc/diary/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://sereno.cc/diary/ja/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sereno.cc/diary/"/>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -399,7 +519,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://sereno.cc/diary/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://sereno.cc/diary/ja/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sereno.cc/diary/"/>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
