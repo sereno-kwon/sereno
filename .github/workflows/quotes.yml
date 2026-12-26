@@ -1,0 +1,35 @@
+name: quotes
+# Refreshes the prices shown on /index/. The result goes to the separate `quotes`
+# branch as a single commit, so main keeps its history and the site is not redeployed.
+on:
+  schedule:
+    - cron: '7,22,37,52 0-6 * * 1-5'    # KRX session, plus the close
+    - cron: '7,22,37,52 13-21 * * 1-5'  # US session, summer and winter time
+  workflow_dispatch:
+  push:
+    paths: ['index/stocks.json', 'scripts/fetch_quotes.py', '.github/workflows/quotes.yml']
+permissions:
+  contents: write
+concurrency:
+  group: quotes
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch prices
+        run: |
+          mkdir -p /tmp/out
+          git fetch --depth 1 origin quotes && git show FETCH_HEAD:quotes.json > /tmp/prev.json || true
+          python3 scripts/fetch_quotes.py /tmp/out/quotes.json /tmp/prev.json
+      - name: Publish to the quotes branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout --orphan quotes-new
+          git rm -rfq --cached .
+          cp /tmp/out/quotes.json quotes.json
+          git add -f quotes.json
+          git commit -qm "quotes $(date -u +%FT%RZ)"
+          git push -f origin HEAD:quotes

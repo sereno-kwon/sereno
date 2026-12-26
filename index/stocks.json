@@ -1,0 +1,44 @@
+{
+  "indices": [
+    {"symbol": "^KS11", "name": "코스피", "market": "KR"},
+    {"symbol": "^KQ11", "name": "코스닥", "market": "KR"},
+    {"symbol": "^GSPC", "name": "S&P 500", "market": "US"},
+    {"symbol": "^IXIC", "name": "나스닥", "market": "US"},
+    {"symbol": "^SOX", "name": "필라델피아 반도체", "market": "US"},
+    {"symbol": "KRW=X", "name": "원/달러 환율", "market": "FX"}
+  ],
+  "groups": [
+    {"name": "반도체", "stocks": [
+      {"symbol": "005930.KS", "name": "삼성전자"},
+      {"symbol": "000660.KS", "name": "SK하이닉스"},
+      {"symbol": "402340.KS", "name": "SK스퀘어"},
+      {"symbol": "009150.KS", "name": "삼성전기"},
+      {"symbol": "NVDA", "name": "엔비디아"},
+      {"symbol": "TSM", "name": "TSMC"}
+    ]},
+    {"name": "소프트웨어·플랫폼", "stocks": [
+      {"symbol": "PLTR", "name": "팔란티어"},
+      {"symbol": "GOOGL", "name": "알파벳"},
+      {"symbol": "MSFT", "name": "마이크로소프트"},
+      {"symbol": "AAPL", "name": "애플"},
+      {"symbol": "AMZN", "name": "아마존"},
+      {"symbol": "META", "name": "메타"},
+      {"symbol": "NFLX", "name": "넷플릭스"}
+    ]},
+    {"name": "전력·에너지", "stocks": [
+      {"symbol": "267260.KS", "name": "HD현대일렉트릭"},
+      {"symbol": "298040.KS", "name": "효성중공업"},
+      {"symbol": "010120.KS", "name": "LS ELECTRIC"},
+      {"symbol": "034020.KS", "name": "두산에너빌리티"},
+      {"symbol": "GEV", "name": "GE 버노바"},
+      {"symbol": "CEG", "name": "컨스텔레이션 에너지"},
+      {"symbol": "CVX", "name": "쉐브론"}
+    ]},
+    {"name": "자동차·로봇·조선", "stocks": [
+      {"symbol": "005380.KS", "name": "현대자동차"},
+      {"symbol": "277810.KQ", "name": "레인보우로보틱스"},
+      {"symbol": "010140.KS", "name": "삼성중공업"},
+      {"symbol": "TSLA", "name": "테슬라"}
+    ]}
+  ]
+}

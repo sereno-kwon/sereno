@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Index, 주요 주식 모니터 · SERENO</title>
+<link rel="canonical" href="https://sereno.cc/index/">
+<meta name="description" content="%%DESC%%">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SERENO">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://sereno.cc/index/">
+<meta property="og:title" content="Index, 주요 주식 모니터 · SERENO">
+<meta property="og:description" content="%%DESC%%">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Index, 주요 주식 모니터 · SERENO">
+<meta name="twitter:description" content="%%DESC%%">
+<script type="application/ld+json">%%LD%%</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+  @font-face { font-family: "S-CoreDream"; font-weight: 300; font-display: swap; src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-3Light.woff") format("woff"); }
+  @font-face { font-family: "S-CoreDream"; font-weight: 400; font-display: swap; src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-4Regular.woff") format("woff"); }
+  @font-face { font-family: "S-CoreDream"; font-weight: 500; font-display: swap; src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-5Medium.woff") format("woff"); }
+  :root {
+    --bg: #f6f6f4; --fg: #1c1d21; --muted: #6d6f78; --line: #dcdcd8; --accent: #8b2635;
+    --up: #c22f3d; --down: #2b5fb8;
+    --display: "Cormorant Garamond", "Noto Serif KR", Georgia, serif;
+    --body: "S-CoreDream", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141518; --fg: #e6e5e0; --muted: #8e9099; --line: #2b2c31; --accent: #d26a78; --up: #ee7480; --down: #7aa5ee; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 300 15px/1.6 var(--body); -webkit-font-smoothing: antialiased; padding: env(safe-area-inset-top, 0px) 20px env(safe-area-inset-bottom, 0px); word-break: keep-all; }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
+  a:hover { border-color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  header { padding-block: 18px 12px; }
+  .mark { font-family: var(--display); font-size: 20px; letter-spacing: .08em; border: 0; }
+  .top { padding-block: 56px 36px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 32px; flex-wrap: wrap; }
+  h1 { font: 400 clamp(38px, 6vw, 48px)/1.1 var(--display); margin: 0; }
+  .top p { margin: 0; font-size: 13px; color: var(--muted); }
+  .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+  .up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--muted); }
+
+  .indices { list-style: none; margin: 0 0 52px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 32px; border-top: 1px solid var(--fg); }
+  .indices li { padding-block: 14px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; column-gap: 10px; align-items: end; min-width: 0; }
+  .indices h2 { font-size: 13px; font-weight: 300; color: var(--muted); margin: 0; grid-column: 1 / -1; }
+  .indices .price { font-size: 20px; font-weight: 400; line-height: 1.4; }
+  .indices .chg { font-size: 13px; padding-bottom: 3px; }
+
+  .tools { display: flex; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; margin-bottom: 26px; }
+  .seg { display: flex; gap: 18px; }
+  .seg button { all: unset; cursor: pointer; font-size: 13px; color: var(--muted); padding-block: 6px; border-bottom: 1px solid transparent; }
+  .seg button:hover { color: var(--fg); }
+  .seg button[aria-pressed="true"] { color: var(--fg); font-weight: 400; border-color: var(--fg); }
+  .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .group { margin: 0 0 40px; }
+  .group h2 { font-size: 14px; font-weight: 500; margin: 0 0 8px; }
+  .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .rows > li { border-bottom: 1px solid var(--line); }
+  .cols, .row { display: grid; grid-template-columns: minmax(0, 1.5fr) 110px minmax(92px, .8fr) 76px 76px 84px 110px; column-gap: 18px; align-items: center; }
+  .cols { font-size: 12px; color: var(--muted); padding-bottom: 6px; }
+  .cols span:nth-child(n+3):nth-child(-n+6), .row > .r { text-align: right; }
+  .row { width: 100%; font: inherit; color: inherit; background: none; border: 0; padding: 11px 0; text-align: left; cursor: pointer; }
+  .row:hover .nm b { color: var(--accent); }
+  .nm b { font-weight: 400; display: block; line-height: 1.4; }
+  .nm small { font-size: 12px; color: var(--muted); display: block; line-height: 1.4; }
+  .row .price { font-weight: 400; }
+  .spark { width: 110px; height: 30px; display: block; overflow: visible; }
+  .spark path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .range { position: relative; height: 1px; background: var(--muted); display: block; }
+  .range i { position: absolute; top: -4px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--fg); box-shadow: 0 0 0 2px var(--bg); }
+
+  .detail { padding: 6px 0 26px; }
+  .detail .seg { margin-bottom: 8px; }
+  .plot { position: relative; touch-action: pan-y; }
+  .plot svg { display: block; width: 100%; height: 220px; overflow: visible; }
+  .plot text { font: 300 11px var(--body); fill: var(--muted); }
+  .plot .grid { stroke: var(--line); } .plot .cross { stroke: var(--muted); }
+  .plot .ln { fill: none; stroke-width: 2; stroke-linejoin: round; stroke: currentColor; }
+  .tip { position: absolute; top: 0; pointer-events: none; background: var(--fg); color: var(--bg); font-size: 12px; padding: 4px 9px; white-space: nowrap; transform: translateX(-50%); }
+  .facts { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 14px 0 0; font-size: 13px; }
+  .facts div { display: flex; gap: 8px; } .facts dt { color: var(--muted); } .facts dd { margin: 0; }
+
+  footer { margin-top: 56px; padding-block: 22px 40px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+  footer p { margin: 0 0 6px; max-width: 70ch; }
+  [hidden] { display: none !important; }
+  @media (max-width: 760px) {
+    .top { padding-block: 36px 28px; }
+    .indices { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; margin-bottom: 36px; }
+    .indices li { grid-template-columns: 1fr; } .indices .price { font-size: 18px; } .indices .chg { padding: 0; }
+    .cols { display: none; }
+    .row { grid-template-columns: minmax(0, 1fr) 64px 92px; column-gap: 14px; }
+    .row > :nth-child(3) { grid-area: 1 / 3; align-self: end; } .row > :nth-child(4) { grid-area: 2 / 3; align-self: start; font-size: 13px; }
+    .row > :nth-child(1) { grid-area: 1 / 1 / 3 / 2; } .row > :nth-child(2) { grid-area: 1 / 2 / 3 / 3; }
+    .row > :nth-child(n+5) { display: none; }
+    .spark { width: 64px; }
+    .plot svg { height: 180px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a class="mark" href="/">SERENO</a></header>
+  <main>
+  <div class="top">
+    <h1>Index</h1>
+    <p id="status" class="num" role="status">시세를 불러오는 중입니다.</p>
+  </div>
+  <ul class="indices" aria-label="주요 지수">
+%%INDICES%%
+  </ul>
+  <div class="tools">
+    <div class="seg" id="market" role="group" aria-label="시장">
+      <button type="button" data-v="all" aria-pressed="true">전체</button>
+      <button type="button" data-v="KR" aria-pressed="false">국내</button>
+      <button type="button" data-v="US" aria-pressed="false">미국</button>
+    </div>
+    <div class="seg" id="sort" role="group" aria-label="정렬">
+      <button type="button" data-v="group" aria-pressed="true">산업별</button>
+      <button type="button" data-v="day" aria-pressed="false">등락률순</button>
+      <button type="button" data-v="ytd" aria-pressed="false">연초 대비순</button>
+    </div>
+  </div>
+  <div class="cols" aria-hidden="true"><span>종목</span><span>최근 3개월</span><span>현재가</span><span>등락률</span><span>1개월</span><span>연초 대비</span><span>52주 위치</span></div>
+  <div id="list">
+%%GROUPS%%
+  </div>
+  </main>
+  <footer>
+    <p>시세는 Yahoo Finance의 지연 시세이며, 장중 약 15~30분 간격으로 갱신됩니다. 수익률과 52주 범위는 종가 기준이고 배당은 반영하지 않았습니다.</p>
+    <p>개인적으로 지켜보는 종목을 모은 기록이며, 투자 권유가 아닙니다.</p>
+    <p>© 2026 Sereno</p>
+  </footer>
+</div>
+<script>
+(() => {
+  const SRC = window.QUOTES_URL || 'https://raw.githubusercontent.com/sereno-kwon/sereno/quotes/quotes.json';
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const list = $('#list'), groups = $$('.group'), items = $$('.rows > li');
+  const home = new Map(items.map(li => [li, li.parentNode]));
+  const flat = document.createElement('ul'); flat.className = 'rows'; flat.hidden = true; list.append(flat);
+  let Q = {}, market = 'all', sort = 'group', period = 63;
+
+  const cls = v => v > 0 ? 'up' : v < 0 ? 'down' : 'flat';
+  const pct = v => v == null ? '-' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2) + '%';
+  const money = (v, s) => /\.K[SQ]$/.test(s) ? v.toLocaleString('ko-KR') + '원'
+    : (/[\^=]/.test(s) ? '' : '$') + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const day = d => `20${d.slice(0, 2)}.${d.slice(2, 4)}.${d.slice(4)}`;
+  const ret = (a, b) => b ? Math.round((a / b - 1) * 1e4) / 100 : null;
+
+  // The last close on or before a yymmdd date
+  const closeAt = (q, key) => { for (let i = q.d.length - 1; i >= 0; i--) if (q.d[i] <= key) return q.c[i]; return null; };
+  const key = d => d.toISOString().slice(2, 10).replace(/-/g, '');
+  function stats(q) {
+    const last = q.d[q.d.length - 1], dt = new Date(day(last).replace(/\./g, '-') + 'T00:00:00Z');
+    const back = f => { const x = new Date(dt); const dd = x.getUTCDate(); f(x); if (x.getUTCDate() !== dd) x.setUTCDate(0); return key(x); };
+    const from = back(x => x.setUTCFullYear(x.getUTCFullYear() - 1));
+    const yr = q.c.filter((_, i) => q.d[i] >= from);
+    return { day: ret(q.price, q.c[q.c.length - 2]),
+      month: ret(q.price, closeAt(q, back(x => x.setUTCMonth(x.getUTCMonth() - 1)))),
+      ytd: ret(q.price, closeAt(q, String(+last.slice(0, 2) - 1).padStart(2, '0') + '1231')),
+      year: ret(q.price, closeAt(q, from)), lo: Math.min(...yr), hi: Math.max(...yr) };
+  }
+  const line = (c, w, h) => { const lo = Math.min(...c), k = Math.max(...c) - lo || 1;
+    return c.map((v, i) => (i ? 'L' : 'M') + (i / (c.length - 1) * w).toFixed(1) + ' ' + (h - (v - lo) / k * h).toFixed(1)).join(''); };
+
+  function paint() {
+    for (const li of $$('.indices li')) {
+      const s = li.dataset.symbol, q = Q[s]; if (!q) continue;
+      const v = stats(q).day;
+      $('.price', li).textContent = money(q.price, s);
+      const c = $('.chg', li); c.textContent = pct(v); c.className = 'chg num ' + cls(v);
+    }
+    for (const li of items) {
+      const s = li.dataset.symbol, q = Q[s]; if (!q) continue;
+      const st = li.stats = stats(q), cell = $$('.row > *', li), c = q.c.slice(-64);
+      cell[1].innerHTML = `<svg class="spark ${cls(c[c.length - 1] - c[0])}" viewBox="0 0 110 30" preserveAspectRatio="none" aria-hidden="true"><path d="${line(c, 110, 30)}"/></svg>`;
+      cell[2].textContent = money(q.price, s);
+      [st.day, st.month, st.ytd].forEach((v, i) => { cell[3 + i].textContent = pct(v); cell[3 + i].className = 'r num ' + cls(v); });
+      const pos = st.hi > st.lo ? (q.price - st.lo) / (st.hi - st.lo) * 100 : 50;
+      cell[6].innerHTML = `<span class="range" role="img" aria-label="52주 범위의 ${Math.round(pos)}% 위치"><i style="left:${pos.toFixed(1)}%"></i></span>`;
+      if (!$('.detail', li).hidden) detail(li);
+    }
+  }
+  function arrange() {
+    const shown = li => market === 'all' || li.dataset.market === market;
+    items.forEach(li => { li.hidden = !shown(li); });
+    const grouped = sort === 'group';
+    flat.hidden = grouped;
+    if (grouped) items.forEach(li => home.get(li).append(li));
+    else [...items].sort((a, b) => ((b.stats || {})[sort] ?? -1e9) - ((a.stats || {})[sort] ?? -1e9)).forEach(li => flat.append(li));
+    groups.forEach(g => { g.hidden = !grouped || !$$('li', g).some(shown); });
+  }
+
+  function detail(li) {
+    const s = li.dataset.symbol, q = Q[s], box = $('.detail', li);
+    if (!q) { box.textContent = '이 종목의 시세를 아직 받지 못했습니다.'; return; }
+    const st = li.stats, n = Math.min(period + 1, q.c.length), c = q.c.slice(-n), d = q.d.slice(-n);
+    const opts = [[21, '1개월'], [63, '3개월'], [126, '6개월'], [252, '1년']];
+    const link = li.dataset.market === 'KR' ? ['https://finance.naver.com/item/main.naver?code=' + s.slice(0, 6), '네이버 증권에서 보기'] : ['https://finance.yahoo.com/quote/' + s, 'Yahoo Finance에서 보기'];
+    box.innerHTML = `<div class="seg" role="group" aria-label="기간">${opts.map(([v, t]) => `<button type="button" data-p="${v}" aria-pressed="${v === period}">${t}</button>`).join('')}</div>
+      <div class="plot"><svg role="img" aria-label="${li.dataset.name} 종가 그래프"></svg><div class="tip num" hidden></div></div>
+      <dl class="facts num"><div><dt>전일 종가</dt><dd>${money(q.c[q.c.length - 2], s)}</dd></div><div><dt>52주 최저</dt><dd>${money(st.lo, s)}</dd></div><div><dt>52주 최고</dt><dd>${money(st.hi, s)}</dd></div><div><dt>1개월</dt><dd>${pct(st.month)}</dd></div><div><dt>연초 대비</dt><dd>${pct(st.ytd)}</dd></div><div><dt>1년</dt><dd>${pct(st.year)}</dd></div><div><dd><a href="${link[0]}" target="_blank" rel="noopener">${link[1]}</a></dd></div></dl>`;
+    const svg = $('svg', box), W = svg.clientWidth, H = svg.clientHeight, L = 4, R = 78, T = 26, B = 24;
+    const lo = Math.min(...c), hi = Math.max(...c), k = hi - lo || 1;
+    const X = i => L + i / (c.length - 1) * (W - L - R), Y = v => T + (hi - v) / k * (H - T - B);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const ticks = [hi, (hi + lo) / 2, lo].map(v => `<line class="grid" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${W}" y="${Y(v) + 4}" text-anchor="end">${money(/\.K/.test(s) ? Math.round(v) : v, s)}</text>`).join('');
+    svg.innerHTML = `${ticks}<g class="${cls(c[c.length - 1] - c[0])}"><path class="ln" d="${c.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join('')}"/></g>
+      <text x="${L}" y="${H - 4}">${day(d[0])}</text><text x="${W - R}" y="${H - 4}" text-anchor="end">${day(d[d.length - 1])}</text>
+      <g class="cur" hidden><line class="cross" y1="${T}" y2="${H - B}"/><circle r="4" fill="var(--fg)" stroke="var(--bg)" stroke-width="2"/></g>`;
+    const plot = $('.plot', box), tip = $('.tip', box), cur = $('.cur', box);
+    plot.onpointermove = plot.onpointerdown = e => {
+      const i = Math.max(0, Math.min(c.length - 1, Math.round((e.clientX - plot.getBoundingClientRect().left - L) / (W - L - R) * (c.length - 1))));
+      cur.removeAttribute('hidden'); tip.hidden = false;
+      const ln = $('line', cur), ci = $('circle', cur);
+      ln.setAttribute('x1', X(i)); ln.setAttribute('x2', X(i)); ci.setAttribute('cx', X(i)); ci.setAttribute('cy', Y(c[i]));
+      tip.textContent = `${day(d[i])}  ${money(c[i], s)}`;
+      const half = tip.offsetWidth / 2; tip.style.left = Math.max(half, Math.min(W - half, X(i))) + 'px';
+    };
+    plot.onpointerleave = () => { cur.setAttribute('hidden', ''); tip.hidden = true; };
+  }
+
+  list.addEventListener('click', e => {
+    const li = e.target.closest('.rows > li'); if (!li) return;
+    const p = e.target.closest('[data-p]');
+    if (p) { period = +p.dataset.p; detail(li); $(`[data-p="${period}"]`, li).focus(); return; }
+    const b = e.target.closest('.row'); if (!b) return;
+    const box = $('.detail', li), open = box.hidden;
+    items.forEach(o => { $('.detail', o).hidden = true; $('.row', o).setAttribute('aria-expanded', 'false'); });
+    if (open) { box.hidden = false; b.setAttribute('aria-expanded', 'true'); detail(li); }
+  });
+  for (const id of ['market', 'sort']) $('#' + id).addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (id === 'market') market = b.dataset.v; else sort = b.dataset.v;
+    $$('button', b.parentNode).forEach(x => x.setAttribute('aria-pressed', x === b)); arrange();
+  });
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => items.forEach(li => { if (!$('.detail', li).hidden) detail(li); }), 150); });
+
+  const clock = t => new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(t * 1000);
+  const state = (q, now) => q && q.session && now >= q.session[0] && now < q.session[1] && now - q.time < 5400 ? '장중' : '장 마감';
+  async function load() {
+    try {
+      const r = await fetch(SRC, { cache: 'no-cache' }); if (!r.ok) throw r.status;
+      const j = await r.json(), now = Date.now() / 1000; Q = j.quotes;
+      paint(); arrange();
+      const miss = j.failed.length ? `, ${j.failed.length}개 종목은 이전 시세입니다` : '';
+      $('#status').textContent = `국내 ${state(Q['^KS11'], now)}, 미국 ${state(Q['^GSPC'], now)}. ${clock(j.updated)} 갱신${miss}`;
+    } catch (e) {
+      $('#status').textContent = Object.keys(Q).length ? $('#status').textContent : '시세를 불러오지 못했습니다. 잠시 후 자동으로 다시 시도합니다.';
+    }
+  }
+  load(); setInterval(() => { if (!document.hidden) load(); }, 300000);
+})();
+</script>
+</body>
+</html>

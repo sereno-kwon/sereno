@@ -14,7 +14,7 @@ LANGS = ['ko', 'en', 'ja']
 TODAY = datetime.date.today().isoformat()
 
 # Standalone pages: (path, priority, changefreq)
-PAGES = [('/', '1.0', 'monthly'), ('/garage/', '0.7', 'monthly')]
+PAGES = [('/', '1.0', 'monthly'), ('/garage/', '0.7', 'monthly'), ('/index/', '0.6', 'daily')]
 SECTIONS = ['writing', 'diary']
 
 

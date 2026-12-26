@@ -39,7 +39,7 @@ Writing과 Moto Diary는 **같은 빌더**(`scripts/build_section.py`)를 씁니
 
 ## 전체 빌드
 
-`python3 scripts/build_all.py` 하나로 Writing, Moto Diary, Garage, Map, sitemap을 차례로 만듭니다.
+`python3 scripts/build_all.py` 하나로 Writing, Moto Diary, Garage, Map, Index, sitemap을 차례로 만듭니다.
 
 ## Mobility
 
@@ -66,3 +66,11 @@ Writing과 Moto Diary는 **같은 빌더**(`scripts/build_section.py`)를 씁니
 회사 페이지 위의 도식은 `map/figures/<슬러그>.<언어>.html`에 손으로 둡니다(동기화가 건드리지 않음). 팔란티어는 `scripts/build_palantir_figure.py`, 테슬라·현대자동차는 `scripts/build_auto_figures.py`로 만듭니다.
 
 페이지 스타일은 `scripts/post_template.html`의 머리 부분을 그대로 가져다 쓰므로 Writing과 같이 움직입니다. 이름·설명·소개·이유의 EN/JA는 노션에 적은 값을 쓰고, 비우면 동기화 때 자동 번역합니다. `map/data.json` 외의 `map/` 파일은 자동 생성됩니다.
+
+## Index
+
+`/index/`는 주요 주식 모니터입니다. 홈 메뉴에는 두지 않습니다.
+- 종목 추가·삭제: `index/stocks.json`을 고치고 `python3 scripts/build_index.py`를 실행합니다. 심볼은 Yahoo Finance 기준입니다(코스피 `.KS`, 코스닥 `.KQ`, 미국은 티커 그대로).
+- 시세: `.github/workflows/quotes.yml`이 장중 약 15분마다 `scripts/fetch_quotes.py`를 돌려 **`quotes` 브랜치**의 `quotes.json`을 덮어씁니다. main에는 커밋이 쌓이지 않습니다.
+- 화면 수정: `scripts/index_template.html`. `index/index.html`은 자동 생성됩니다.
+- GitHub Pages는 `/index`에 홈(`index.html`)을 내주므로, 홈 맨 위의 짧은 스크립트가 `/index`를 `/index/`로 보냅니다.
